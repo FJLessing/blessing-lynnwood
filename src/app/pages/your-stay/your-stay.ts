@@ -7,8 +7,9 @@ import { environment } from '../../../environments/environment';
 
 interface StayInfoItem {
   icon: string;
-  translationKey: string;
+  translationKey?: string;
   sameLine?: boolean;
+  pairedTranslationKeys?: [string, string];
 }
 
 @Component({
@@ -24,8 +25,10 @@ export class YourStay {
     { icon: 'time', translationKey: 'yourStay.info.checkIn', sameLine: true },
     { icon: 'time-five', translationKey: 'yourStay.info.checkOut', sameLine: true },
     { icon: 'alert-circle', translationKey: 'yourStay.info.cancellation' },
-    { icon: 'users', translationKey: 'yourStay.info.childPolicies' },
-    { icon: 'users', translationKey: 'yourStay.info.cotPolicies' },
+    {
+      icon: 'users',
+      pairedTranslationKeys: ['yourStay.info.childPolicies', 'yourStay.info.cotPolicies'],
+    },
     { icon: 'user', translationKey: 'yourStay.info.ageRestriction' },
     { icon: 'smoking-no', translationKey: 'yourStay.info.smoking' },
     { icon: 'cake', translationKey: 'yourStay.info.parties' },

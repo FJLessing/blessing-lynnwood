@@ -18,12 +18,18 @@
   border-left: 2px solid;
 }
 
-.decoration-line-up::hover:not(::before) {
-  background-color: var(--sage-40);
-  border-color: var(--sage-40);
+.decoration-line-up:hover::before {
+  background-color: var(--color-sage-40);
+  border-color: var(--color-sage-40);
 }
 
 /* Swiper Pagination Styling */
+swiper-container {
+  --swiper-pagination-bullet-width: 18px;
+  --swiper-pagination-bullet-height: 18px;
+  --swiper-pagination-bullet-horizontal-gap: 8px;
+}
+
 swiper-container::part(container) {
   padding-bottom: 3.5rem;
 }
@@ -34,7 +40,7 @@ swiper-container::part(pagination) {
 
 swiper-container::part(bullet) {
   background-color: #899064;
-  opacity: 0.4;
+  opacity: 1;
 }
 
 swiper-container::part(bullet-active) {

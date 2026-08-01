@@ -14,7 +14,7 @@
         <a routerLink="/your-stay" class="text-body-1 text-white transition-colors hover:text-sage-50">
           {{ 'nav.yourStay' | translate }}
         </a>
-        <a routerLink="/" fragment="gallery" class="text-body-1 text-white transition-colors hover:text-sage-50">
+        <a routerLink="/gallery" class="text-body-1 text-white transition-colors hover:text-sage-50">
           {{ 'nav.gallery' | translate }}
         </a>
         <a routerLink="/contact-us" class="text-body-1 text-white transition-colors hover:text-sage-50">
@@ -62,7 +62,7 @@
           class="text-heading-3 text-white transition-colors hover:text-sage-50">
           {{ 'nav.yourStay' | translate }}
         </a>
-        <a routerLink="/" fragment="gallery" (click)="closeMobileMenu()"
+        <a routerLink="/gallery" (click)="closeMobileMenu()"
           class="text-heading-3 text-white transition-colors hover:text-sage-50">
           {{ 'nav.gallery' | translate }}
         </a>
@@ -80,7 +80,7 @@
         (click)="closeMobileMenu()"
         routerLink="/"
         fragment="booking"
-        class="text-heading-4 rounded-full border-2 border-sage-50 px-8 py-4 text-sage-50 transition-all hover:bg-sage-50 hover:text-primary-60 mt-auto mb-12">
+        class="text-subheading-1 rounded-full border-2 border-sage-50 px-8 py-4 text-sage-50 transition-all hover:bg-sage-50 hover:text-primary-60 mt-auto mb-12">
         {{ 'nav.checkAvailability' | translate }}
       </button>
     </div>

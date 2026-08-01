@@ -1,0 +1,41 @@
+<main class="gallery-page min-h-screen bg-page-light text-primary-60">
+  <section class="mx-auto max-w-7xl px-6 pb-16 pt-16 lg:px-20 lg:pb-20 lg:pt-28">
+    <h1 class="text-heading-1">{{ 'galleryPage.title' | translate }}</h1>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-6 pb-20 lg:px-20 lg:pb-28">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,515px)_minmax(0,1fr)] lg:gap-8">
+      <div class="h-[360px] overflow-hidden lg:h-[505px]">
+        <img [ngSrc]="roomImages[0].src" [width]="roomImages[0].width" [height]="roomImages[0].height"
+          [alt]="roomImages[0].alt" class="h-full w-full object-cover" priority />
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2 md:items-end">
+        <h2 class="text-heading-2 md:col-span-2">{{ 'galleryPage.room' | translate }}</h2>
+        @for (image of roomImages.slice(1); track image.src) {
+        <div class="h-[300px] overflow-hidden md:h-[344px]">
+          <img [ngSrc]="image.src" [width]="image.width" [height]="image.height" [alt]="image.alt"
+            class="h-full w-full object-cover" />
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="mt-20 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,515px)] lg:gap-8">
+      <div class="grid gap-8 md:grid-cols-2 md:items-end">
+        <h2 class="text-heading-2 md:col-span-2">{{ 'galleryPage.amenities' | translate }}</h2>
+        @for (image of amenityImages.slice(0, 2); track image.src) {
+        <div class="h-[300px] overflow-hidden md:h-[344px]">
+          <img [ngSrc]="image.src" [width]="image.width" [height]="image.height" [alt]="image.alt"
+            class="h-full w-full object-cover" />
+        </div>
+        }
+      </div>
+
+      <div class="h-[360px] overflow-hidden lg:h-[505px]">
+        <img [ngSrc]="amenityImages[2].src" [width]="amenityImages[2].width" [height]="amenityImages[2].height"
+          [alt]="amenityImages[2].alt" class="h-full w-full object-cover" />
+      </div>
+    </div>
+  </section>
+</main>

@@ -14,7 +14,7 @@
           <nav class="flex flex-row items-center gap-10">
             <a [routerLink]="['/your-stay']" class="text-body-1 hover:text-sage-30 transition-colors">{{ 'nav.yourStay' |
               translate }}</a>
-            <a [routerLink]="['/']" fragment="gallery" class="text-body-1 hover:text-sage-30 transition-colors">{{
+            <a [routerLink]="['/gallery']" class="text-body-1 hover:text-sage-30 transition-colors">{{
               'nav.gallery' | translate }}</a>
             <a [routerLink]="['/contact-us']" class="text-body-1 hover:text-sage-30 transition-colors">{{ 'nav.contact' |
               translate }}</a>
@@ -23,6 +23,8 @@
           <!-- CTA Button -->
           <div class="flex flex-row gap-10">
             <button
+              routerLink="/"
+              fragment="booking"
               class="px-6 py-2.5 bg-transparent text-button rounded-full border-2 border-sage-50 hover:bg-sage-60 transition-colors h-11">
               {{ 'nav.checkAvailability' | translate }}
             </button>

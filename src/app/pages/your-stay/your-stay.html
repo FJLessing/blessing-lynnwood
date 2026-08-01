@@ -1,4 +1,4 @@
-<main class="w-full min-h-screen bg-[#FFFBF4] py-20 px-6 md:px-20 lg:px-40 text-primary-60">
+<main class="w-full min-h-screen bg-page-light py-20 px-6 md:px-20 lg:px-40 text-primary-60">
   <h1 class="text-heading-1 text-primary-60 mb-20 font-medium"
     [innerHTML]="'yourStay.title' | translate | lastWordFancy"></h1>
 
@@ -22,17 +22,41 @@
   <div class="flex-1 flex flex-col gap-13 mt-12">
     <h2 class="text-heading-3 text-neutral-dark">{{ 'yourStay.info.title' | translate }}</h2>
 
+    <a href="/assets/docs/house-rules.pdf"
+      class="inline-flex items-center gap-3 self-start rounded-full bg-sage-50 px-5 py-2.5 text-button text-white transition-colors hover:bg-sage-60"
+      download>
+      {{ 'yourStay.info.downloadHouseRules' | translate }}
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+
     <div class="flex flex-col gap-6 text-neutral-dark">
-      @for (item of infoItems; track item.translationKey) {
+      @for (item of infoItems; track $index) {
       <div class="flex gap-8 pb-6 border-b border-tan-30 last:border-0">
         <img [src]="'assets/images/icons/' + item.icon + '.svg'" class="w-7 h-7 shrink-0" alt="" />
-        <div class="flex gap-2 sm:gap-5 w-full" [class.flex-col]="!item.sameLine" [class.items-center]="item.sameLine">
+        @if (item.pairedTranslationKeys; as pairedKeys) {
+        <div class="grid w-full grid-cols-1 gap-8 md:grid-cols-2">
+          @for (translationKey of pairedKeys; track translationKey) {
+          <div>
+            <span class="text-subheading-2 whitespace-nowrap underline">
+              {{ (translationKey + '.title') | translate }}
+            </span>
+            <p class="mt-4 text-body-1 whitespace-pre-line leading-relaxed"
+              [innerHTML]="(translationKey + '.text') | translate"></p>
+          </div>
+          }
+        </div>
+        } @else if (item.translationKey; as translationKey) {
+        <div class="flex w-full gap-2 sm:gap-5" [class.flex-col]="!item.sameLine" [class.items-center]="item.sameLine">
           <span class="text-subheading-2 whitespace-nowrap underline">
-            {{ (item.translationKey + '.title') | translate }}
+            {{ (translationKey + '.title') | translate }}
           </span>
           <p class="text-body-1 whitespace-pre-line leading-relaxed"
-            [innerHTML]="(item.translationKey + '.text') | translate"></p>
+            [innerHTML]="(translationKey + '.text') | translate"></p>
         </div>
+        }
       </div>
       }
     </div>

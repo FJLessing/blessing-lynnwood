@@ -24,8 +24,8 @@ export const appConfig: ApplicationConfig = {
         suffix: '.json',
       }),
       // Set the default language and fallback
-      fallbackLang: 'en',
-      lang: 'en',
+      fallbackLang: 'af',
+      lang: 'af',
     }),
   ],
 };

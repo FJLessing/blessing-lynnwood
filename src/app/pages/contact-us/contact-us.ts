@@ -1,6 +1,7 @@
 import { Component, signal, ChangeDetectionStrategy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 
@@ -13,7 +14,7 @@ interface ContactFormData {
 
 @Component({
   selector: 'app-contact-us',
-  imports: [CommonModule, FormsModule, TranslateModule, HttpClientModule],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule, HttpClientModule],
   templateUrl: './contact-us.html',
   styleUrl: './contact-us.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

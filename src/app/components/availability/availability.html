@@ -1,5 +1,5 @@
 <div class="mx-auto h-full flex w-full max-w-6xl flex-col items-center gap-14 lg:flex-row">
-  <div class="w-full max-w-130 rounded-lg bg-white p-10 text-primary-60 shadow-elevation font-thin">
+  <div class="w-full h-full max-w-[34.5rem] rounded-lg bg-white p-10 text-primary-60 shadow-elevation font-thin">
     <div class="mb-6">
       <h2 class="text-heading-3 text-primary-60">
         <span class="text-heading-2-accent text-primary-60">{{ 'booking.titleAccent' | translate }}</span>
@@ -38,15 +38,15 @@
       </button>
     </div>
 
-    <div class="grid grid-cols-7 gap-2 text-center text-body-1 text-primary-60">
+    <div class="grid grid-cols-7 gap-2.5 text-center text-body-1 text-primary-60">
       @for (weekday of weekdays; track weekday) {
       <div class="font-medium text-primary-60">{{ weekday | translate }}</div>
       }
     </div>
 
-    <div class="my-3 grid grid-cols-7 gap-2">
+    <div class="my-3 grid grid-cols-7 gap-2.5">
       @for (day of daysInMonth(); track day.dayNum + '-' + $index) {
-      <div class="flex h-12 w-12 items-center justify-center rounded text-button font-thin transition-opacity"
+      <div class="flex aspect-square w-full items-center justify-center rounded text-button font-thin transition-opacity"
         style="font-weight: 300;" [class.cursor-pointer]="!day.isPadding && !day.isBooked"
         [class.cursor-not-allowed]="day.isPadding || day.isBooked" [class.opacity-50]="day.isPadding"
         [class.hover:bg-sage-40]="!day.isPadding && !day.isBooked" [class.bg-primary-50]="day.isBooked"
@@ -61,7 +61,7 @@
       }
     </div>
 
-    <a class="mt-6 inline-block rounded-full bg-sage-60 px-6 py-2.5 text-button text-white font-thin"
+    <a class="mt-6 inline-block rounded-full bg-gold-60 px-6 py-2.5 text-button text-white font-thin"
       style="font-weight: 300;" [href]="bookingUrl()" target="_blank" rel="noopener noreferrer"
       referrerpolicy="strict-origin-when-cross-origin">
       {{ 'booking.bookNow' | translate }}

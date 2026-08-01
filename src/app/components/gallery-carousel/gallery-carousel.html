@@ -12,7 +12,7 @@
         }"
         (click)="focusSlide($index)">
         <img [ngSrc]="slide.src" [width]="slide.width" [height]="slide.height"
-          class="block h-72 sm:h-87.5 md:h-104 transition-all duration-300 ease"
+          class="block h-72 sm:h-87.5 md:h-104 xl:h-124 max-h-[90vh] transition-all duration-300 ease"
           [class.w-auto]="$index === currentSlide()"
           [class.w-full]="$index !== currentSlide()"
           [class.object-contain]="$index === currentSlide()"

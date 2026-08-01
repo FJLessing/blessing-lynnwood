@@ -24,8 +24,15 @@
     "title": "Jou eie",
     "subtitle": "ruimte"
   },
+  "galleryPage": {
+    "title": "Galery",
+    "room": "Kamer",
+    "amenities": "Geriewe"
+  },
   "amenities": {
-    "title": "Ons geriewe sluit in...",
+    "titleLead": "Ons",
+    "titleAccent": "geriewe",
+    "titleTrail": "sluit in...",
     "kitchenette": {
       "title": "Kombuisie",
       "description": "'n Volledig toegeruste kombuisie waar jy jou maaltye kan voorberei."
@@ -104,9 +111,10 @@
     },
     "info": {
       "title": "Wat om te weet oor jou verblyf:",
+      "downloadHouseRules": "Laai huisreëls af",
       "checkIn": {
         "title": "Inklok:",
-        "text": "15:00 tot 20:00"
+        "text": "14:00 tot 20:00"
       },
       "checkOut": {
         "title": "Uitklok:",
@@ -135,11 +143,11 @@
         "title": "Partytjies/geleenthede word nie toegelaat nie"
       },
       "quietHours": {
-        "title": "Stil ure",
+        "title": "Stil ure:",
         "text": "Gaste moet stil wees tussen 23:00 en 05:00."
       },
       "pets": {
-        "title": "Troeteldiere word nie toegelaat nie"
+        "title": "Troeteldiere word nie toegelaat nie."
       }
     },
     "contact": {
@@ -183,8 +191,9 @@
   "contactForm": {
     "name": "Naam",
     "email": "E-pos",
+    "cellphone": "Selfoonnommer",
     "message": "Boodskap",
-    "submit": "Stuur Boodskap"
+    "submit": "Dien in"
   },
   "contactPage": {
     "title": "Kontak Ons",
@@ -201,7 +210,7 @@
       "namePlaceholder": "Jou volle naam",
       "emailPlaceholder": "jou.e-pos@voorbeeld.com",
       "phonePlaceholder": "+27 12 345 6789",
-      "messagePlaceholder": "Vertel ons meer oor jou navraag..."
+      "messagePlaceholder": "Tik jou boodskap..."
     },
     "sending": "Besig om te stuur...",
     "successTitle": "Dankie!",

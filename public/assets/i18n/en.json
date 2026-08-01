@@ -24,8 +24,15 @@
     "title": "Your own",
     "subtitle": "space"
   },
+  "galleryPage": {
+    "title": "Gallery",
+    "room": "Room",
+    "amenities": "Amenities"
+  },
   "amenities": {
-    "title": "Our amenities include...",
+    "titleLead": "Our",
+    "titleAccent": "amenities",
+    "titleTrail": "include...",
     "kitchenette": {
       "title": "Kitchenette",
       "description": "A a fully equipped kitchenette where you can prepare your meals."
@@ -104,9 +111,10 @@
     },
     "info": {
       "title": "What to know about your stay:",
+      "downloadHouseRules": "Download House Rules",
       "checkIn": {
         "title": "Check in:",
-        "text": "15:00 to 20:00"
+        "text": "14:00 to 20:00"
       },
       "checkOut": {
         "title": "Check out:",
@@ -135,11 +143,11 @@
         "title": "Parties/events are not allowed"
       },
       "quietHours": {
-        "title": "Quiet hours",
+        "title": "Quiet hours:",
         "text": "Guests must be quiet between 23:00 and 05:00."
       },
       "pets": {
-        "title": "Pets are not allowed"
+        "title": "Pets are not allowed."
       }
     },
     "contact": {
@@ -183,8 +191,9 @@
   "contactForm": {
     "name": "Name",
     "email": "Email",
+    "cellphone": "Cellphone Number",
     "message": "Message",
-    "submit": "Send Message"
+    "submit": "Submit"
   },
   "contactPage": {
     "title": "Contact Us",
@@ -201,7 +210,7 @@
       "namePlaceholder": "Your full name",
       "emailPlaceholder": "your.email@example.com",
       "phonePlaceholder": "+27 12 345 6789",
-      "messagePlaceholder": "Tell us more about your inquiry..."
+      "messagePlaceholder": "Type your message..."
     },
     "sending": "Sending...",
     "successTitle": "Thank you!",
