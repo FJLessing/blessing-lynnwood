@@ -1,0 +1,208 @@
+<dialog
+  #dialog
+  class="booking-modal w-full max-w-2xl rounded-lg bg-page-light p-0 text-primary-60"
+  aria-labelledby="booking-modal-title"
+  (close)="onDialogClose()"
+  (click)="onBackdropClick($event)"
+>
+  <div class="p-8 md:p-10">
+    <div class="mb-6 flex items-start justify-between gap-6">
+      <div>
+        <h2 id="booking-modal-title" class="text-heading-3 text-primary-60">
+          {{ 'booking.modal.title' | translate }}
+        </h2>
+        <p class="text-body-1 mt-2 text-primary-60">{{ 'booking.modal.subtitle' | translate }}</p>
+      </div>
+      <button
+        type="button"
+        class="shrink-0 cursor-pointer rounded p-1 text-primary-60 transition-opacity hover:opacity-70"
+        [attr.aria-label]="'booking.modal.close' | translate"
+        (click)="close()"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M6 6L18 18M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Selected dates, straight from the calendar -->
+    <div class="mb-8 rounded-lg bg-sage-20 p-4">
+      @if (checkIn() && checkOut()) {
+        <dl class="flex flex-wrap items-center gap-x-8 gap-y-2">
+          <div>
+            <dt class="text-body-2 text-sage-60">{{ 'booking.modal.checkIn' | translate }}</dt>
+            <dd class="text-subheading-2 text-primary-60">
+              {{ checkIn()!.getDate() }} {{ monthKeyFor(checkIn()!) | translate }}
+              {{ checkIn()!.getFullYear() }}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-body-2 text-sage-60">{{ 'booking.modal.checkOut' | translate }}</dt>
+            <dd class="text-subheading-2 text-primary-60">
+              {{ checkOut()!.getDate() }} {{ monthKeyFor(checkOut()!) | translate }}
+              {{ checkOut()!.getFullYear() }}
+            </dd>
+          </div>
+          @if (nights() !== null) {
+            <div>
+              <dt class="text-body-2 text-sage-60">&nbsp;</dt>
+              <dd class="text-subheading-2 text-primary-60">
+                {{ 'booking.modal.nights' | translate: { count: nights() } }}
+              </dd>
+            </div>
+          }
+        </dl>
+      } @else if (checkIn()) {
+        <dl class="flex flex-wrap items-center gap-x-8 gap-y-2">
+          <div>
+            <dt class="text-body-2 text-sage-60">{{ 'booking.modal.checkIn' | translate }}</dt>
+            <dd class="text-subheading-2 text-primary-60">
+              {{ checkIn()!.getDate() }} {{ monthKeyFor(checkIn()!) | translate }}
+              {{ checkIn()!.getFullYear() }}
+            </dd>
+          </div>
+        </dl>
+      } @else {
+        <p class="text-body-2 text-primary-60">{{ 'booking.modal.noDates' | translate }}</p>
+      }
+
+      <button
+        type="button"
+        class="mt-3 cursor-pointer text-body-2 text-sage-60 underline"
+        (click)="close()"
+      >
+        {{ 'booking.modal.changeDates' | translate }}
+      </button>
+    </div>
+
+    @if (submitStatus() === 'success') {
+      <div class="rounded-lg bg-lime-30 p-4 text-body-1 text-primary-60">
+        <strong>{{ 'booking.modal.successTitle' | translate }}</strong>
+        {{ 'booking.modal.successText' | translate }}
+      </div>
+      <div class="pt-6">
+        <button
+          type="button"
+          class="booking-modal-submit cursor-pointer rounded-4xl transition-opacity hover:opacity-90"
+          (click)="close()"
+        >
+          {{ 'booking.modal.close' | translate }}
+        </button>
+      </div>
+    } @else {
+      <form (ngSubmit)="onSubmit()" class="space-y-6">
+        <div>
+          <label for="booking-name" class="block text-subheading-2 text-primary-60 mb-2">
+            {{ 'contactForm.name' | translate }} *
+          </label>
+          <input
+            type="text"
+            id="booking-name"
+            name="name"
+            [value]="formData().name"
+            (input)="updateField('name', $any($event.target).value)"
+            class="w-full rounded-lg booking-modal-input px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
+            placeholder="{{ 'contactPage.form.namePlaceholder' | translate }}"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="booking-email" class="block text-subheading-2 text-primary-60 mb-2">
+            {{ 'contactForm.email' | translate }} *
+          </label>
+          <input
+            type="email"
+            id="booking-email"
+            name="email"
+            [value]="formData().email"
+            (input)="updateField('email', $any($event.target).value)"
+            class="w-full rounded-lg booking-modal-input px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
+            placeholder="{{ 'contactPage.form.emailPlaceholder' | translate }}"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="booking-phone" class="block text-subheading-2 text-primary-60 mb-2">
+            {{ 'contactForm.cellphone' | translate }}
+          </label>
+          <input
+            type="tel"
+            id="booking-phone"
+            name="phone"
+            [value]="formData().phone"
+            (input)="updateField('phone', $any($event.target).value)"
+            class="w-full rounded-lg booking-modal-input px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
+            placeholder="{{ 'contactPage.form.phonePlaceholder' | translate }}"
+          />
+        </div>
+
+        <div>
+          <label for="booking-message" class="block text-subheading-2 text-primary-60 mb-2">
+            {{ 'contactForm.message' | translate }} *
+          </label>
+          <textarea
+            id="booking-message"
+            name="message"
+            rows="4"
+            [value]="formData().message"
+            (input)="updateField('message', $any($event.target).value)"
+            class="w-full rounded-lg booking-modal-textarea px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
+            placeholder="{{ 'contactPage.form.messagePlaceholder' | translate }}"
+            required
+          ></textarea>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <input
+            id="booking-terms"
+            type="checkbox"
+            class="booking-modal-checkbox mt-1"
+            [checked]="acceptedTerms()"
+            (change)="acceptedTerms.set($any($event.target).checked)"
+            required
+          />
+          <label for="booking-terms" class="text-body-2 text-primary-60">
+            {{ 'contactPage.acceptText' | translate }}
+            <a routerLink="/terms-of-service" class="underline ml-1" (click)="close()">
+              {{ 'footer.links.terms' | translate }}
+            </a>
+          </label>
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="submit"
+            [disabled]="isSubmitting() || !acceptedTerms()"
+            class="booking-modal-submit cursor-pointer rounded-4xl transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            @if (isSubmitting()) {
+              <span>{{ 'booking.modal.sending' | translate }}</span>
+            } @else {
+              {{ 'booking.modal.submit' | translate }}
+            }
+          </button>
+        </div>
+
+        @if (submitStatus() === 'error') {
+          <div class="rounded-lg bg-yellow-green-30 p-4 text-body-1 text-primary-60" role="alert">
+            <strong>{{ 'booking.modal.errorTitle' | translate }}</strong> {{ errorMessage() }}
+          </div>
+        }
+      </form>
+    }
+  </div>
+</dialog>

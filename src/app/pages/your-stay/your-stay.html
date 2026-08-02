@@ -43,8 +43,10 @@
             <span class="text-subheading-2 whitespace-nowrap underline">
               {{ (translationKey + '.title') | translate }}
             </span>
-            <p class="mt-4 text-body-1 whitespace-pre-line leading-relaxed"
-              [innerHTML]="(translationKey + '.text') | translate"></p>
+            @if ((translationKey + '.text' | translate); as translatedText) {
+              <p class="mt-4 text-body-1 whitespace-pre-line leading-relaxed"
+                [innerHTML]="translatedText"></p>
+            }
           </div>
           }
         </div>

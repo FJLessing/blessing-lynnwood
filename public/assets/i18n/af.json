@@ -4,7 +4,11 @@
     "yourStay": "Jou Verblyf",
     "gallery": "Galery",
     "contact": "Kontak Ons",
-    "checkAvailability": "Kontroleer beskikbaarheid"
+    "checkAvailability": "Beskikbaarheid",
+    "aria": {
+      "openMenu": "Open kieslys",
+      "closeMenu": "Maak kieslys toe"
+    }
   },
   "hero": {
     "title": "Maak dit tuis.",
@@ -22,7 +26,10 @@
   },
   "gallery": {
     "title": "Jou eie",
-    "subtitle": "ruimte"
+    "subtitle": "ruimte",
+    "aria": {
+      "nextImage": "Volgende prent"
+    }
   },
   "galleryPage": {
     "title": "Galery",
@@ -76,9 +83,51 @@
         "thu": "Don",
         "fri": "Vry",
         "sat": "Sat"
+      },
+      "months": {
+        "1": "Januarie",
+        "2": "Februarie",
+        "3": "Maart",
+        "4": "April",
+        "5": "Mei",
+        "6": "Junie",
+        "7": "Julie",
+        "8": "Augustus",
+        "9": "September",
+        "10": "Oktober",
+        "11": "November",
+        "12": "Desember"
+      },
+      "aria": {
+        "previousMonth": "Vorige maand",
+        "nextMonth": "Volgende maand",
+        "dayAvailable": "{{date}}, beskikbaar",
+        "dayBooked": "{{date}}, bespreek",
+        "dayPast": "{{date}}, in die verlede"
       }
     },
-    "bookNow": "Bespreek jou verblyf nou"
+    "loadFailed": "Lewendige beskikbaarheid kon nie gelaai word nie. Jy kan steeds 'n navraag stuur en ons sal die datums met jou bevestig.",
+    "bookNow": "Bespreek jou verblyf nou",
+    "modal": {
+      "title": "Versoek jou bespreking",
+      "subtitle": "Stuur ons jou besonderhede en ons sal jou datums per e-pos bevestig.",
+      "checkIn": "Inklok",
+      "checkOut": "Uitklok",
+      "nights": "{{count}} nag(te)",
+      "noDates": "Nog geen datums gekies nie. Kies jou datums op die kalender, of laat weet ons wat jy benodig in die boodskap hieronder.",
+      "changeDates": "Verander datums",
+      "close": "Maak toe",
+      "messagePrefill": "Hallo, ek wil graag die woonstel van {{checkIn}} tot {{checkOut}} bespreek.",
+      "messagePrefillNoDates": "Hallo, ek wil graag navraag doen oor die bespreking van die woonstel.",
+      "submit": "Stuur besprekingsversoek",
+      "sending": "Besig om te stuur...",
+      "successTitle": "Versoek gestuur!",
+      "successText": "Dankie. Ons het jou besprekingsversoek ontvang en sal jou datums binnekort per e-pos bevestig.",
+      "errorTitle": "Fout:",
+      "errorRequired": "Vul asseblief al die verpligte velde in.",
+      "errorEmail": "Voer asseblief 'n geldige e-posadres in.",
+      "errorSend": "Kon nie jou besprekingsversoek stuur nie. Probeer asseblief later weer."
+    }
   },
   "reviews": {
     "title": "Ons vorige gaste het gesê...",
@@ -122,14 +171,14 @@
       },
       "cancellation": {
         "title": "Kansellasie en vooruitbetaling",
-        "text": "Kansellasie- en vooruitbetalingsbeleide wissel volgens akkommodasie tipe. Voer asseblief die datums van jou verblyf in en kyk na die voorwaardes van jou vereiste opsie."
+        "text": "Kansellasie- en vooruitbetalings wissel volgens akkommodasie tipe. Voer asseblief die datums van jou verblyf in en kyk na die voorwaardes van jou vereiste opsie."
       },
       "childPolicies": {
-        "title": "Kinderbeleide",
-        "text": "Kinders ouer as 12 jaar is welkom.<br>Kinders 17 jaar en ouer sal as volwassenes by hierdie eiendom gehef word.<br><br>Om korrekte pryse en besettingsinligting te sien, voeg asseblief die aantal kinders in jou groep en hul ouderdomme by jou soektog."
+        "title": "Kinderbeleid",
+        "text": "Kinders is welkom en kinders onder 2 jaar bly verniet.<br>Kinders 17 jaar en ouer sal as volwassenes by hierdie eiendom gehef word.<br><br>Om korrekte pryse en besettingsinligting te sien, voeg asseblief die aantal kinders in jou groep en hul ouderdomme by jou bespreeking."
       },
       "cotPolicies": {
-        "title": "Kot- en ekstra bedbeleide",
+        "title": "Kot- en ekstra bedbeleid",
         "text": "12+ jaar: ekstra bed op versoek teen 'n addisionele tarief van R650 per persoon / per nag.<br><br>Pryse vir ekstra beddens is nie by die totale prys ingesluit nie, en sal apart betaal moet word tydens jou verblyf.<br>Die aantal ekstra beddens wat toegelaat word, hang af van die opsie wat jy kies. Kyk asseblief na jou gekose opsie vir meer inligting.<br><br>Daar is geen kotte beskikbaar by hierdie eiendom nie.<br>Alle ekstra beddens is onderhewig aan beskikbaarheid."
       },
       "ageRestriction": {
@@ -201,6 +250,7 @@
     "acceptText": "Ek aanvaar die",
     "subtitle": "Gebruik die vorm of die kontakbesonderhede hieronder.",
     "addressLabel": "Adres",
+    "address": "Elizabeth Grove Suid 358, Pretoria, 0081",
     "phoneLabel": "Telefoon",
     "emailLabel": "E-pos",
     "showPhone": "Wys telefoon",

@@ -1,6 +1,8 @@
 import {
   ApplicationConfig,
   importProvidersFrom,
+  inject,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
@@ -10,12 +12,16 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideHttpClient } from '@angular/common/http';
 
 import { routes } from './app.routes';
+import { LanguageService } from './services/language';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
+    ),
     provideHttpClient(),
     importProvidersFrom(TranslateModule),
     provideTranslateService({
@@ -23,9 +29,10 @@ export const appConfig: ApplicationConfig = {
         prefix: '/assets/i18n/',
         suffix: '.json',
       }),
-      // Set the default language and fallback
-      fallbackLang: 'af',
-      lang: 'af',
+      // No `lang` here — LanguageService resolves it from the stored preference
+      // during app initialisation, and is the only thing that calls use()
+      fallbackLang: 'en',
     }),
+    provideAppInitializer(() => inject(LanguageService).initialise()),
   ],
 };

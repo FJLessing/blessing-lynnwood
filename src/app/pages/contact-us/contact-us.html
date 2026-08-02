@@ -52,11 +52,15 @@
                   <button type="button" class="underline" (click)="revealPhone()">{{ 'contactPage.showPhone' | translate
                     }}</button>
                   } @else {
-                  <a [href]="getTelHref()" class="underline">{{ getPhone() }}</a>
-                  <button type="button" class="text-sm text-sage-50 ml-2"
-                    (click)="copyToClipboard(getPhone(), 'phone')">{{ 'contactPage.copy' | translate }}</button>
-                  @if (copyTarget() === 'phone') {
-                  <span class="text-sm text-sage-50 ml-3">{{ 'contactPage.copied' | translate }}</span>
+                  @for (phone of getPhones(); track phone) {
+                  <div class="flex items-center gap-3">
+                    <a [href]="getTelHref(phone)" class="underline">{{ phone }}</a>
+                    <button type="button" class="text-sm text-sage-50"
+                      (click)="copyToClipboard(phone, phone)">{{ 'contactPage.copy' | translate }}</button>
+                    @if (copyTarget() === phone) {
+                    <span class="text-sm text-sage-50">{{ 'contactPage.copied' | translate }}</span>
+                    }
+                  </div>
                   }
                   }
                 </dd>
@@ -72,7 +76,8 @@
               </svg>
               <div>
                 <dt class="text-sage-50 hidden">{{ 'contactPage.addressLabel' | translate }}</dt>
-                <dd class="text-body-1 text-primary-60">358 Elizabeth Grove South, Pretoria 0081</dd>
+                <dd class="text-body-1 text-primary-60">{{ 'contactPage.address
+                  ' | translate }}</dd>
               </div>
             </div>
 

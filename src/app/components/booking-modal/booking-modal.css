@@ -1,0 +1,52 @@
+/* Native <dialog> styling — the backdrop and the centring behaviour of showModal()
+   can't be expressed as Tailwind utilities. */
+.booking-modal {
+  max-height: 90vh;
+  overflow-y: auto;
+  border: none;
+  box-shadow:
+    0 8px 12px 6px rgba(0, 0, 0, 0.15),
+    0 4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Tailwind's preflight zeroes margin on every element, which removes the UA
+   stylesheet's `margin: auto` that centres an open modal dialog. Put it back. */
+.booking-modal[open] {
+  position: fixed;
+  inset: 0;
+  /* fit-content keeps the height definite so the auto margins resolve to equal
+     shares and centre it — with height:auto the box would stretch to fill instead */
+  height: fit-content;
+  margin: auto;
+}
+
+.booking-modal::backdrop {
+  background-color: rgba(34, 36, 33, 0.6);
+}
+
+/* Form controls matching the contact page */
+.booking-modal-input,
+.booking-modal-textarea {
+  border: 0.0625rem solid var(--color-primary-50);
+  background-color: transparent;
+  color: var(--color-neutral-dark);
+}
+
+.booking-modal-textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.booking-modal-submit {
+  min-width: 13.375rem;
+  background-color: var(--color-sage-50);
+  color: white;
+  padding: 0.625rem 1.5rem;
+}
+
+.booking-modal-checkbox {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 0.0625rem solid var(--color-primary-50);
+  background: white;
+}

@@ -4,7 +4,11 @@
     "yourStay": "Your Stay",
     "gallery": "Gallery",
     "contact": "Contact Us",
-    "checkAvailability": "Check availability"
+    "checkAvailability": "Check availability",
+    "aria": {
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    }
   },
   "hero": {
     "title": "Make it home.",
@@ -22,7 +26,10 @@
   },
   "gallery": {
     "title": "Your own",
-    "subtitle": "space"
+    "subtitle": "space",
+    "aria": {
+      "nextImage": "Next image"
+    }
   },
   "galleryPage": {
     "title": "Gallery",
@@ -76,9 +83,51 @@
         "thu": "Thu",
         "fri": "Fri",
         "sat": "Sat"
+      },
+      "months": {
+        "1": "January",
+        "2": "February",
+        "3": "March",
+        "4": "April",
+        "5": "May",
+        "6": "June",
+        "7": "July",
+        "8": "August",
+        "9": "September",
+        "10": "October",
+        "11": "November",
+        "12": "December"
+      },
+      "aria": {
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "dayAvailable": "{{date}}, available",
+        "dayBooked": "{{date}}, booked",
+        "dayPast": "{{date}}, in the past"
       }
     },
-    "bookNow": "Book your stay now"
+    "loadFailed": "Live availability could not be loaded. You can still send us an enquiry and we will confirm the dates with you.",
+    "bookNow": "Book your stay now",
+    "modal": {
+      "title": "Request your booking",
+      "subtitle": "Send us your details and we will confirm your dates by email.",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "nights": "{{count}} night(s)",
+      "noDates": "No dates selected yet. Pick your dates on the calendar, or tell us what you need in the message below.",
+      "changeDates": "Change dates",
+      "close": "Close",
+      "messagePrefill": "Hi, I would like to book the apartment from {{checkIn}} to {{checkOut}}.",
+      "messagePrefillNoDates": "Hi, I would like to enquire about booking the apartment.",
+      "submit": "Send booking request",
+      "sending": "Sending...",
+      "successTitle": "Request sent!",
+      "successText": "Thank you. We have your booking request and will confirm your dates by email shortly.",
+      "errorTitle": "Error:",
+      "errorRequired": "Please fill in all required fields.",
+      "errorEmail": "Please enter a valid email address.",
+      "errorSend": "Failed to send your booking request. Please try again later."
+    }
   },
   "reviews": {
     "title": "Our previous guests have said...",
@@ -126,7 +175,7 @@
       },
       "childPolicies": {
         "title": "Child Policies",
-        "text": "Children older than 12 years are welcome.<br>Children 17 years and above will be charged as adults at this property.<br><br>To see correct prices and occupancy information, please add the number of children in your group and their ages to your search."
+        "text": "Children are welcome, and children younger than 2 years can stay for free.<br>Children 17 years and above will be charged as adults at this property.<br><br>To see correct prices and occupancy information, please add the number of children in your group and their ages to your booking."
       },
       "cotPolicies": {
         "title": "Cot and extra bed policies",
@@ -201,6 +250,7 @@
     "acceptText": "I accept the",
     "subtitle": "You can easily reach us at any of the following:",
     "addressLabel": "Address",
+    "address": "358 Elizabeth Grove South, Pretoria, 0081",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
     "showPhone": "Show phone",

@@ -12,7 +12,7 @@
         }"
         (click)="focusSlide($index)">
         <img [ngSrc]="slide.src" [width]="slide.width" [height]="slide.height"
-          class="block h-72 sm:h-87.5 md:h-104 xl:h-124 max-h-[90vh] transition-all duration-300 ease"
+          class="block h-72 sm:h-87.5 md:h-104 xl:h-165 max-h-[90vh] transition-all duration-300 ease"
           [class.w-auto]="$index === currentSlide()"
           [class.w-full]="$index !== currentSlide()"
           [class.object-contain]="$index === currentSlide()"
@@ -30,7 +30,7 @@
   <!-- Navigation Button -->
   <button (click)="next()"
     class="flex items-center justify-center w-12 h-12 mr-4 sm:mr-16 rounded-full bg-sage-50 shadow-lg hover:bg-sage-40 transition-colors active:scale-95"
-    aria-label="Next image">
+    [attr.aria-label]="'gallery.aria.nextImage' | translate">
     <img ngSrc="assets/images/chevron-right.svg" width="24" height="24" alt="">
   </button>
 </div>

@@ -5,7 +5,7 @@ import { ContactUs } from './pages/contact-us/contact-us';
 import { GalleryPage } from './pages/gallery/gallery';
 import { PrivacyPolicy } from './pages/privacy-policy/privacy-policy';
 import { TermsOfService } from './pages/terms-of-service/terms-of-service';
-import { CookiesSettings } from './pages/cookies-settings/cookies-settings';
+// import { CookiesSettings } from './pages/cookies-settings/cookies-settings';
 import { NotFound } from './pages/not-found/not-found';
 
 export const routes: Routes = [
@@ -34,10 +34,10 @@ export const routes: Routes = [
     path: 'terms-of-service',
     component: TermsOfService,
   },
-  {
-    path: 'cookies-settings',
-    component: CookiesSettings,
-  },
+  // {
+  //   path: 'cookies-settings',
+  //   component: CookiesSettings,
+  // },
   // Everything else goes to:
   {
     path: '**',

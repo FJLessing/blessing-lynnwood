@@ -55,21 +55,81 @@ $email = htmlspecialchars(strip_tags(trim($data['email'])));
 $phone = htmlspecialchars(strip_tags(trim($data['phone'] ?? '')));
 $message = htmlspecialchars(strip_tags(trim($data['message'])));
 
+// Booking enquiries (from the availability calendar) carry a type and a date range.
+// Contact-form submissions omit them and behave exactly as before.
+// Coerce to string first — a JSON array or object here would make trim() throw
+$asString = function ($value) {
+    return is_string($value) ? trim($value) : '';
+};
+
+$isBooking = $asString($data['type'] ?? '') === 'booking';
+$checkIn = $asString($data['checkIn'] ?? '');
+$checkOut = $asString($data['checkOut'] ?? '');
+
+// Dates land in the email body, so accept nothing but a plain ISO calendar date
+$isIsoDate = function ($value) {
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+        return false;
+    }
+    list($year, $month, $day) = array_map('intval', explode('-', $value));
+    return checkdate($month, $day, $year);
+};
+
+foreach (['checkIn' => $checkIn, 'checkOut' => $checkOut] as $field => $value) {
+    if ($value !== '' && !$isIsoDate($value)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid date format for ' . $field . ', expected YYYY-MM-DD']);
+        exit();
+    }
+}
+
+$nights = null;
+if ($checkIn !== '' && $checkOut !== '') {
+    $nights = (int) round(
+        (strtotime($checkOut) - strtotime($checkIn)) / 86400
+    );
+    if ($nights <= 0) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Check-out must be after check-in']);
+        exit();
+    }
+}
+
 // Email configuration
 $to = 'divl@icon.co.za'; // Replace with actual recipient email
-$subject = 'New Contact Form Submission from Blessing Lynnwood';
+$subject = $isBooking
+    ? 'New Booking Enquiry from Blessing Lynnwood'
+    : 'New Contact Form Submission from Blessing Lynnwood';
 
 // Create email body
-$emailBody = "You have received a new contact form submission:\n\n";
+$emailBody = $isBooking
+    ? "You have received a new booking enquiry:\n\n"
+    : "You have received a new contact form submission:\n\n";
 $emailBody .= "Name: " . $name . "\n";
 $emailBody .= "Email: " . $email . "\n";
 $emailBody .= "Phone: " . ($phone ? $phone : 'Not provided') . "\n";
+
+if ($checkIn !== '' || $checkOut !== '') {
+    $emailBody .= "Check-in: " . ($checkIn !== '' ? $checkIn : 'Not specified') . "\n";
+    $emailBody .= "Check-out: " . ($checkOut !== '' ? $checkOut : 'Not specified') . "\n";
+    if ($nights !== null) {
+        $emailBody .= "Nights: " . $nights . "\n";
+    }
+} elseif ($isBooking) {
+    $emailBody .= "Dates: Not specified\n";
+}
+
 $emailBody .= "Message:\n" . $message . "\n";
+
+// Strip line breaks before interpolating into headers, otherwise a CRLF in the
+// name or email lets a submitter append arbitrary headers
+$headerName = str_replace(["\r", "\n"], ' ', $name);
+$headerEmail = str_replace(["\r", "\n"], '', $email);
 
 // Email headers
 $headers = [
-    'From: ' . $name . ' <' . $email . '>',
-    'Reply-To: ' . $email,
+    'From: ' . $headerName . ' <' . $headerEmail . '>',
+    'Reply-To: ' . $headerEmail,
     'X-Mailer: PHP/' . phpversion(),
     'Content-Type: text/plain; charset=UTF-8'
 ];

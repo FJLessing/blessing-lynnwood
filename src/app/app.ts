@@ -1,6 +1,5 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
 import { Header } from './components/header/header';
 import { Footer } from './components/footer/footer';
 
@@ -11,11 +10,6 @@ import { Footer } from './components/footer/footer';
   styleUrl: './app.css',
 })
 export class App {
+  // Language setup lives in LanguageService, wired up via provideAppInitializer
   protected readonly title = signal('blessing-lynnwood');
-  private translate = inject(TranslateService);
-  constructor() {
-    this.translate.addLangs(['en', 'af']);
-    this.translate.setFallbackLang('en');
-    this.translate.use('en');
-  }
 }

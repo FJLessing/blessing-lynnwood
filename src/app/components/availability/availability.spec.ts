@@ -1,53 +1,58 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import {
-  TranslateModule,
-  TranslateLoader,
-} from '@ngx-translate/core';
-import { Observable, of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 import { Availability } from './availability';
+import { TranslateTesting } from '../../../testing/test-setup';
 
-class FakeTranslateLoader implements TranslateLoader {
-  getTranslation(): Observable<Record<string, string>> {
-    return of({});
-  }
+/**
+ * Past dates are no longer selectable, so fixtures are anchored to a month a few
+ * months out from "now" rather than to hardcoded calendar dates that would rot.
+ */
+const now = new Date();
+const futureMonth = new Date(now.getFullYear(), now.getMonth() + 3, 1);
+const YEAR = futureMonth.getFullYear();
+const MONTH = futureMonth.getMonth();
+
+function day(dayNum: number, monthOffset = 0): Date {
+  return new Date(YEAR, MONTH + monthOffset, dayNum);
 }
 
-const iCalBooked = `BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//Test//Calendar//EN
-BEGIN:VEVENT
-DTSTART;VALUE=DATE:20260105
-DTEND;VALUE=DATE:20260108
+function iCal(events: { start: string; end: string }[]): string {
+  const vevents = events
+    .map(
+      (e) => `BEGIN:VEVENT
+DTSTART;VALUE=DATE:${e.start}
+DTEND;VALUE=DATE:${e.end}
 SUMMARY:Booked
-END:VEVENT
-END:VCALENDAR`;
+END:VEVENT`,
+    )
+    .join('\n');
 
-const iCalMultipleEvents = `BEGIN:VCALENDAR
+  return `BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Test//Calendar//EN
-BEGIN:VEVENT
-DTSTART;VALUE=DATE:20260105
-DTEND;VALUE=DATE:20260108
-SUMMARY:Booked
-END:VEVENT
-BEGIN:VEVENT
-DTSTART;VALUE=DATE:20260115
-DTEND;VALUE=DATE:20260117
-SUMMARY:Booked
-END:VEVENT
+${vevents}
 END:VCALENDAR`;
+}
+
+function iso(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const dayNum = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}${month}${dayNum}`;
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function makeDay(
-  date: any,
-  isBooked: boolean,
-  isPadding: boolean,
-  dayNum: number,
-): any {
-  return { date, isBooked, isPadding, dayNum };
+function makeDay(date: Date | null, overrides: Partial<any> = {}): any {
+  return {
+    date,
+    dayNum: date ? date.getDate() : 0,
+    isBooked: false,
+    isPadding: false,
+    isPast: false,
+    ...overrides,
+  };
 }
 
 describe('Availability', () => {
@@ -56,22 +61,15 @@ describe('Availability', () => {
   let httpGet: jasmine.Spy;
 
   beforeEach(async () => {
-    // Create a mock HttpClient that returns empty string by default
     const mockHttp = jasmine.createSpyObj<HttpClient>('HttpClient', ['get']);
     httpGet = mockHttp.get;
     httpGet.and.returnValue(of(''));
 
     await TestBed.configureTestingModule({
-      imports: [
-        Availability,
-        TranslateModule.forRoot({
-          loader: { provide: TranslateLoader, useClass: FakeTranslateLoader },
-        }),
-      ],
-      providers: [
-        provideZonelessChangeDetection(),
-        { provide: HttpClient, useValue: mockHttp },
-      ],
+      imports: [Availability, TranslateTesting],
+      // A spy rather than HttpTestingController — these tests need to drive the
+      // feed with of(...) and throwError(...) to cover the load-failure path
+      providers: [provideZonelessChangeDetection(), { provide: HttpClient, useValue: mockHttp }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Availability);
@@ -83,6 +81,12 @@ describe('Availability', () => {
       fixture.detectChanges();
       expect(component).toBeTruthy();
     });
+
+    it('should render the grid before the feed responds', () => {
+      // No detectChanges, so ngOnInit/fetch has not run yet
+      expect(component.daysInMonth().length).toBeGreaterThan(0);
+      expect(component.bookedRanges().length).toBe(0);
+    });
   });
 
   // ── changeMonth ───────────────────────────────────────────────
@@ -93,292 +97,337 @@ describe('Availability', () => {
     });
 
     it('should navigate to the next month', () => {
-      component['currentDate'].set(new Date(2026, 0, 15));
+      component.currentDate.set(new Date(YEAR, MONTH, 1));
       component.changeMonth(1);
-      const newDate = component.currentDate();
-      expect(newDate.getFullYear()).toBe(2026);
-      expect(newDate.getMonth()).toBe(1);
+      expect(component.currentDate().getFullYear()).toBe(
+        new Date(YEAR, MONTH + 1, 1).getFullYear(),
+      );
+      expect(component.currentDate().getMonth()).toBe(new Date(YEAR, MONTH + 1, 1).getMonth());
     });
 
-    it('should navigate to the previous month', () => {
-      component['currentDate'].set(new Date(2026, 1, 15));
+    it('should navigate to the previous month when it is not in the past', () => {
+      component.currentDate.set(new Date(YEAR, MONTH, 1));
       component.changeMonth(-1);
-      const newDate = component.currentDate();
-      expect(newDate.getFullYear()).toBe(2026);
-      expect(newDate.getMonth()).toBe(0);
+      expect(component.currentDate().getMonth()).toBe(new Date(YEAR, MONTH - 1, 1).getMonth());
     });
 
-    it('should wrap year boundary forward', () => {
-      component['currentDate'].set(new Date(2026, 11, 15));
+    it('should wrap the year boundary forward', () => {
+      component.currentDate.set(new Date(2030, 11, 1));
       component.changeMonth(1);
-      expect(component.currentDate().getFullYear()).toBe(2027);
+      expect(component.currentDate().getFullYear()).toBe(2031);
       expect(component.currentDate().getMonth()).toBe(0);
     });
 
-    it('should wrap year boundary backward', () => {
-      component['currentDate'].set(new Date(2026, 0, 15));
+    it('should refuse to page back past the current month', () => {
+      component.currentDate.set(new Date(now.getFullYear(), now.getMonth(), 1));
+      expect(component.canGoBack()).toBeFalse();
+
       component.changeMonth(-1);
-      expect(component.currentDate().getFullYear()).toBe(2025);
-      expect(component.currentDate().getMonth()).toBe(11);
+      expect(component.currentDate().getMonth()).toBe(now.getMonth());
+      expect(component.currentDate().getFullYear()).toBe(now.getFullYear());
     });
 
-    it('should regenerate the calendar after month change', () => {
-      component['currentDate'].set(new Date(2026, 0, 15));
-      component.generateCalendar();
-      expect(component.daysInMonth().length).toBe(35);
-
-      component.changeMonth(1);
-      expect(component.daysInMonth().length).toBe(28);
+    it('should allow paging back from a future month', () => {
+      component.currentDate.set(new Date(YEAR, MONTH, 1));
+      expect(component.canGoBack()).toBeTrue();
     });
   });
 
-  // ── generateCalendar ──────────────────────────────────────────
+  // ── daysInMonth ───────────────────────────────────────────────
 
-  describe('generateCalendar', () => {
+  describe('daysInMonth', () => {
     beforeEach(() => {
       fixture.detectChanges();
+      component.currentDate.set(new Date(YEAR, MONTH, 1));
     });
 
-    it('should generate 35 cells for January 2026 (starts Thursday)', () => {
-      component['currentDate'].set(new Date(2026, 0, 15));
-      component.generateCalendar();
+    it('should pad with one empty cell per weekday before the 1st', () => {
+      const expectedPadding = new Date(YEAR, MONTH, 1).getDay();
+      const days = component.daysInMonth();
+      const padding = days.filter((d) => d.isPadding);
+
+      expect(padding.length).toBe(expectedPadding);
+      for (let i = 0; i < expectedPadding; i++) {
+        expect(days[i].isPadding).toBeTrue();
+        expect(days[i].date).toBeNull();
+      }
+      expect(days[expectedPadding].dayNum).toBe(1);
+    });
+
+    it('should emit one cell per day of the month after the padding', () => {
+      const daysInMonth = new Date(YEAR, MONTH + 1, 0).getDate();
       const days = component.daysInMonth();
 
-      expect(days.length).toBe(35);
-      expect(days[0].isPadding).toBeTrue();
-      expect(days[1].isPadding).toBeTrue();
-      expect(days[2].isPadding).toBeTrue();
-      expect(days[3].isPadding).toBeTrue();
-      expect(days[4].isPadding).toBeFalse();
-      expect(days[4].dayNum).toBe(1);
-      expect(days[34].dayNum).toBe(31);
+      expect(days.filter((d) => !d.isPadding).length).toBe(daysInMonth);
+      expect(days[days.length - 1].dayNum).toBe(daysInMonth);
     });
 
-    it('should generate 28 cells for February 2026 (starts Sunday)', () => {
-      component['currentDate'].set(new Date(2026, 1, 15));
-      component.generateCalendar();
+    it('should recompute when the month changes, without an explicit rebuild', () => {
+      const first = component.daysInMonth();
+      component.changeMonth(1);
+      const second = component.daysInMonth();
+
+      expect(second).not.toBe(first);
+      expect(second.filter((d) => !d.isPadding).length).toBe(
+        new Date(YEAR, MONTH + 2, 0).getDate(),
+      );
+    });
+
+    it('should recompute when booked ranges arrive', () => {
+      expect(component.daysInMonth().some((d) => d.isBooked)).toBeFalse();
+
+      component.bookedRanges.set([{ start: day(5), end: day(8) }]);
+
+      expect(component.daysInMonth().some((d) => d.isBooked)).toBeTrue();
+    });
+
+    it('should mark booked days half-open, leaving the checkout day available', () => {
+      component.bookedRanges.set([{ start: day(5), end: day(8) }]);
       const days = component.daysInMonth();
+      const at = (n: number) => days.find((d) => !d.isPadding && d.dayNum === n);
 
-      expect(days.length).toBe(28);
-      expect(days[0].isPadding).toBeFalse();
-      expect(days[0].dayNum).toBe(1);
-      expect(days[27].dayNum).toBe(28);
+      expect(at(4)?.isBooked).toBeFalse();
+      expect(at(5)?.isBooked).toBeTrue();
+      expect(at(7)?.isBooked).toBeTrue();
+      expect(at(8)?.isBooked).toBeFalse();
     });
 
-    it('should mark booked days correctly', () => {
-      component['currentDate'].set(new Date(2026, 0, 15));
-      component.bookedRanges.set([
-        { start: new Date(2026, 0, 5), end: new Date(2026, 0, 8) },
-      ]);
-      component.generateCalendar();
+    it('should mark days before today as past in the current month', () => {
+      component.currentDate.set(new Date(now.getFullYear(), now.getMonth(), 1));
+      const days = component.daysInMonth().filter((d) => !d.isPadding);
 
-      const days = component.daysInMonth();
-      const day5 = days.find((d) => d.dayNum === 5);
-      const day7 = days.find((d) => d.dayNum === 7);
-      const day8 = days.find((d) => d.dayNum === 8);
-      const day4 = days.find((d) => d.dayNum === 4);
-
-      expect(day5?.isBooked).toBeTrue();
-      expect(day7?.isBooked).toBeTrue();
-      expect(day8?.isBooked).toBeFalse();
-      expect(day4?.isBooked).toBeFalse();
-    });
-  });
-
-  // ── checkIfBooked ─────────────────────────────────────────────
-
-  describe('checkIfBooked', () => {
-    beforeEach(() => {
-      component.bookedRanges.set([
-        { start: new Date(2026, 0, 5), end: new Date(2026, 0, 10) },
-      ]);
+      const past = days.filter((d) => d.isPast);
+      expect(past.length).toBe(now.getDate() - 1);
+      expect(days.find((d) => d.dayNum === now.getDate())?.isPast).toBeFalse();
     });
 
-    it('should return true for a date equal to the range start', () => {
-      expect(component.checkIfBooked(new Date(2026, 0, 5))).toBeTrue();
-    });
-
-    it('should return true for a date inside the range', () => {
-      expect(component.checkIfBooked(new Date(2026, 0, 7))).toBeTrue();
-    });
-
-    it('should return false for the end date (exclusive)', () => {
-      expect(component.checkIfBooked(new Date(2026, 0, 10))).toBeFalse();
-    });
-
-    it('should return false for a date before the range', () => {
-      expect(component.checkIfBooked(new Date(2026, 0, 4))).toBeFalse();
-    });
-
-    it('should return false for a date after the range', () => {
-      expect(component.checkIfBooked(new Date(2026, 0, 11))).toBeFalse();
-    });
-
-    it('should return false when no booked ranges exist', () => {
-      component.bookedRanges.set([]);
-      expect(component.checkIfBooked(new Date(2026, 0, 7))).toBeFalse();
-    });
-
-    it('should handle multiple booked ranges', () => {
-      component.bookedRanges.set([
-        { start: new Date(2026, 0, 5), end: new Date(2026, 0, 8) },
-        { start: new Date(2026, 0, 15), end: new Date(2026, 0, 20) },
-      ]);
-      expect(component.checkIfBooked(new Date(2026, 0, 7))).toBeTrue();
-      expect(component.checkIfBooked(new Date(2026, 0, 16))).toBeTrue();
-      expect(component.checkIfBooked(new Date(2026, 0, 10))).toBeFalse();
+    it('should mark no days as past in a future month', () => {
+      expect(component.daysInMonth().some((d) => d.isPast)).toBeFalse();
     });
   });
 
   // ── onDayClick ────────────────────────────────────────────────
 
   describe('onDayClick', () => {
-    const jan10 = makeDay(new Date(2026, 0, 10), false, false, 10);
-    const jan15 = makeDay(new Date(2026, 0, 15), false, false, 15);
-    const jan20 = makeDay(new Date(2026, 0, 20), false, false, 20);
-    const paddingDay = makeDay(null, false, true, 0);
-    const bookedDay = makeDay(new Date(2026, 0, 5), true, false, 5);
+    beforeEach(() => {
+      fixture.detectChanges();
+      component.currentDate.set(new Date(YEAR, MONTH, 1));
+    });
 
     it('should set checkIn on first click', () => {
-      component.onDayClick(jan10);
-      expect(component.checkIn()).toEqual(new Date(2026, 0, 10));
+      component.onDayClick(makeDay(day(10)));
+      expect(component.checkIn()).toEqual(day(10));
       expect(component.checkOut()).toBeNull();
     });
 
     it('should set checkOut when clicking a later available day', () => {
-      component.onDayClick(jan10);
-      component.onDayClick(jan15);
-      expect(component.checkIn()).toEqual(new Date(2026, 0, 10));
-      expect(component.checkOut()).toEqual(new Date(2026, 0, 15));
+      component.onDayClick(makeDay(day(10)));
+      component.onDayClick(makeDay(day(15)));
+      expect(component.checkIn()).toEqual(day(10));
+      expect(component.checkOut()).toEqual(day(15));
     });
 
-    it('should reset when clicking a third day after both are set', () => {
-      component.onDayClick(jan10);
-      component.onDayClick(jan15);
-      component.onDayClick(jan20);
-      expect(component.checkIn()).toEqual(new Date(2026, 0, 20));
+    it('should restart the range on a third click', () => {
+      component.onDayClick(makeDay(day(10)));
+      component.onDayClick(makeDay(day(15)));
+      component.onDayClick(makeDay(day(20)));
+      expect(component.checkIn()).toEqual(day(20));
       expect(component.checkOut()).toBeNull();
     });
 
-    it('should not select padding days', () => {
-      component.onDayClick(jan10);
-      component.onDayClick(paddingDay);
-      expect(component.checkIn()).toEqual(new Date(2026, 0, 10));
+    it('should ignore padding days', () => {
+      component.onDayClick(makeDay(day(10)));
+      component.onDayClick(makeDay(null, { isPadding: true }));
+      expect(component.checkIn()).toEqual(day(10));
       expect(component.checkOut()).toBeNull();
     });
 
-    it('should not select booked days', () => {
-      component.onDayClick(bookedDay);
+    it('should ignore booked days', () => {
+      component.onDayClick(makeDay(day(5), { isBooked: true }));
       expect(component.checkIn()).toBeNull();
+    });
+
+    it('should ignore past days', () => {
+      component.onDayClick(makeDay(day(5), { isPast: true }));
+      expect(component.checkIn()).toBeNull();
+    });
+
+    it('should move checkIn back when clicking before the current checkIn', () => {
+      component.onDayClick(makeDay(day(15)));
+      component.onDayClick(makeDay(day(10)));
+      expect(component.checkIn()).toEqual(day(10));
       expect(component.checkOut()).toBeNull();
     });
 
-    it('should reset to earlier day when clicking before current checkIn', () => {
-      component.onDayClick(jan15);
-      component.onDayClick(jan10);
-      expect(component.checkIn()).toEqual(new Date(2026, 0, 10));
+    it('should refuse a range that straddles a booking in the same month', () => {
+      component.bookedRanges.set([{ start: day(12), end: day(14) }]);
+
+      component.onDayClick(makeDay(day(10)));
+      component.onDayClick(makeDay(day(20)));
+
+      expect(component.checkIn()).toEqual(day(10));
       expect(component.checkOut()).toBeNull();
     });
 
-    it('should reset to same day when clicking the current checkIn again', () => {
-      component.onDayClick(jan10);
-      component.onDayClick(jan10);
-      expect(component.checkIn()).toEqual(new Date(2026, 0, 10));
+    it('should refuse a range that straddles a booking in an intervening month', () => {
+      // Regression: the old check only scanned the rendered month, so a booking
+      // between check-in and check-out went unnoticed once the user paged past it.
+      component.bookedRanges.set([{ start: day(10, 1), end: day(14, 1) }]);
+
+      component.onDayClick(makeDay(day(20)));
+      component.currentDate.set(new Date(YEAR, MONTH + 2, 1));
+      component.onDayClick(makeDay(day(5, 2)));
+
+      expect(component.checkIn()).toEqual(day(20));
       expect(component.checkOut()).toBeNull();
     });
 
-    it('should not set checkOut when a booked day exists in the range', () => {
-      component['currentDate'].set(new Date(2026, 0, 15));
-      component.bookedRanges.set([
-        { start: new Date(2026, 0, 12), end: new Date(2026, 0, 14) },
-      ]);
-      component.generateCalendar();
+    it('should allow a clean range spanning several months', () => {
+      component.bookedRanges.set([{ start: day(10, 5), end: day(14, 5) }]);
 
-      component.onDayClick(jan10);
-      component.onDayClick(jan20);
-      expect(component.checkIn()).toEqual(new Date(2026, 0, 10));
-      expect(component.checkOut()).toBeNull();
+      component.onDayClick(makeDay(day(20)));
+      component.currentDate.set(new Date(YEAR, MONTH + 2, 1));
+      component.onDayClick(makeDay(day(5, 2)));
+
+      expect(component.checkIn()).toEqual(day(20));
+      expect(component.checkOut()).toEqual(day(5, 2));
+    });
+
+    it('should allow checking in on the day an existing booking ends', () => {
+      component.bookedRanges.set([{ start: day(5), end: day(10) }]);
+
+      component.onDayClick(makeDay(day(10)));
+      component.onDayClick(makeDay(day(12)));
+
+      expect(component.checkIn()).toEqual(day(10));
+      expect(component.checkOut()).toEqual(day(12));
     });
   });
 
-  // ── Selection visuals ─────────────────────────────────────────
+  // ── Selection state ───────────────────────────────────────────
 
   describe('selection state', () => {
-    const jan10 = makeDay(new Date(2026, 0, 10), false, false, 10);
-    const jan15 = makeDay(new Date(2026, 0, 15), false, false, 15);
-    const jan20 = makeDay(new Date(2026, 0, 20), false, false, 20);
-    const jan11 = makeDay(new Date(2026, 0, 11), false, false, 11);
+    beforeEach(() => fixture.detectChanges());
 
-    it('should return false for all when nothing selected', () => {
-      expect(component.isSelectedStart(jan10)).toBeFalse();
-      expect(component.isSelectedEnd(jan10)).toBeFalse();
-      expect(component.isInRange(jan10)).toBeFalse();
+    it('should be unselected when nothing is chosen', () => {
+      const cell = makeDay(day(10));
+      expect(component.isSelectedStart(cell)).toBeFalse();
+      expect(component.isSelectedEnd(cell)).toBeFalse();
+      expect(component.isInRange(cell)).toBeFalse();
+      expect(component.isSelected(cell)).toBeFalse();
     });
 
-    it('should identify the selected checkIn day', () => {
-      component.checkIn.set(new Date(2026, 0, 10));
-      expect(component.isSelectedStart(jan10)).toBeTrue();
-      expect(component.isSelectedStart(jan15)).toBeFalse();
+    it('should identify the checkIn and checkOut days', () => {
+      component.checkIn.set(day(10));
+      component.checkOut.set(day(15));
+
+      expect(component.isSelectedStart(makeDay(day(10)))).toBeTrue();
+      expect(component.isSelectedEnd(makeDay(day(15)))).toBeTrue();
+      expect(component.isSelectedStart(makeDay(day(15)))).toBeFalse();
     });
 
-    it('should identify the selected checkOut day', () => {
-      component.checkOut.set(new Date(2026, 0, 15));
-      expect(component.isSelectedEnd(jan15)).toBeTrue();
-      expect(component.isSelectedEnd(jan10)).toBeFalse();
+    it('should highlight days strictly between checkIn and checkOut', () => {
+      component.checkIn.set(day(10));
+      component.checkOut.set(day(15));
+
+      expect(component.isInRange(makeDay(day(11)))).toBeTrue();
+      expect(component.isInRange(makeDay(day(10)))).toBeFalse();
+      expect(component.isInRange(makeDay(day(15)))).toBeFalse();
+      expect(component.isInRange(makeDay(day(20)))).toBeFalse();
     });
 
-    it('should highlight days between checkIn and checkOut', () => {
-      component.checkIn.set(new Date(2026, 0, 10));
-      component.checkOut.set(new Date(2026, 0, 15));
-
-      expect(component.isInRange(jan11)).toBeTrue();
-      expect(component.isInRange(jan10)).toBeFalse();
-      expect(component.isInRange(jan15)).toBeFalse();
-      expect(component.isInRange(jan20)).toBeFalse();
-    });
-
-    it('should not highlight range when only checkIn is set', () => {
-      component.checkIn.set(new Date(2026, 0, 10));
-      expect(component.isInRange(jan15)).toBeFalse();
-    });
-
-    it('isSelectedStart and isSelectedEnd can be true for the same day', () => {
-      component.checkIn.set(new Date(2026, 0, 10));
-      component.checkOut.set(new Date(2026, 0, 10));
-      expect(component.isSelectedStart(jan10)).toBeTrue();
-      expect(component.isSelectedEnd(jan10)).toBeTrue();
+    it('should not highlight a range when only checkIn is set', () => {
+      component.checkIn.set(day(10));
+      expect(component.isInRange(makeDay(day(15)))).toBeFalse();
     });
   });
 
-  // ── bookingUrl ────────────────────────────────────────────────
+  // ── dayClass ──────────────────────────────────────────────────
 
-  describe('bookingUrl', () => {
-    const baseUrl =
-      'https://www.booking.com/hotel/za/myblessing-apartment-guest-rooms.en-gb.html';
+  describe('dayClass', () => {
+    beforeEach(() => fixture.detectChanges());
 
-    it('should return the base URL when no dates are selected', () => {
-      expect(component.bookingUrl()).toBe(baseUrl);
+    it('should yield exactly one background class per state', () => {
+      const backgrounds = (classes: string) =>
+        classes.split(' ').filter((c) => c.startsWith('bg-'));
+
+      expect(backgrounds(component.dayClass(makeDay(null, { isPadding: true })))).toEqual([
+        'bg-white',
+      ]);
+      expect(backgrounds(component.dayClass(makeDay(day(5), { isPast: true })))).toEqual([
+        'bg-sage-40',
+      ]);
+      expect(backgrounds(component.dayClass(makeDay(day(5), { isBooked: true })))).toEqual([
+        'bg-primary-50',
+      ]);
+      expect(backgrounds(component.dayClass(makeDay(day(5))))).toEqual(['bg-sage-50']);
     });
 
-    it('should include only checkin when checkout is null', () => {
-      component.checkIn.set(new Date(2026, 0, 10));
-      expect(component.bookingUrl()).toBe(`${baseUrl}?checkin=2026-01-10`);
+    it('should not attach a hover background to a selected day', () => {
+      component.checkIn.set(day(10));
+      const classes = component.dayClass(makeDay(day(10)));
+
+      expect(classes).toContain('bg-tan-60');
+      expect(classes).not.toContain('hover:bg-');
     });
 
-    it('should include both checkin and checkout when both are set', () => {
-      component.checkIn.set(new Date(2026, 0, 10));
-      component.checkOut.set(new Date(2026, 0, 15));
-      expect(component.bookingUrl()).toBe(
-        `${baseUrl}?checkin=2026-01-10;checkout=2026-01-15`,
+    it('should let past take precedence over booked', () => {
+      const classes = component.dayClass(makeDay(day(5), { isPast: true, isBooked: true }));
+      expect(classes).toContain('bg-sage-40');
+      expect(classes).not.toContain('bg-primary-50');
+    });
+
+    it('should not mark booked or past days as clickable', () => {
+      expect(component.dayClass(makeDay(day(5), { isBooked: true }))).toContain(
+        'cursor-not-allowed',
+      );
+      expect(component.dayClass(makeDay(day(5), { isPast: true }))).toContain('cursor-not-allowed');
+      expect(component.dayClass(makeDay(day(5)))).toContain('cursor-pointer');
+    });
+  });
+
+  // ── ariaKey ───────────────────────────────────────────────────
+
+  describe('ariaKey', () => {
+    beforeEach(() => fixture.detectChanges());
+
+    it('should describe each day state', () => {
+      expect(component.ariaKey(makeDay(day(5)))).toBe('booking.calendar.aria.dayAvailable');
+      expect(component.ariaKey(makeDay(day(5), { isBooked: true }))).toBe(
+        'booking.calendar.aria.dayBooked',
+      );
+      expect(component.ariaKey(makeDay(day(5), { isPast: true }))).toBe(
+        'booking.calendar.aria.dayPast',
       );
     });
+  });
 
-    it('should zero-pad single digit months and days', () => {
-      component.checkIn.set(new Date(2026, 2, 5));
-      component.checkOut.set(new Date(2026, 10, 9));
-      expect(component.bookingUrl()).toBe(
-        `${baseUrl}?checkin=2026-03-05;checkout=2026-11-09`,
-      );
+  // ── Modal wiring ──────────────────────────────────────────────
+
+  describe('booking modal', () => {
+    beforeEach(() => fixture.detectChanges());
+
+    it('should be closed initially', () => {
+      expect(component.modalOpen()).toBeFalse();
+    });
+
+    it('should open and close on request', () => {
+      component.openBookingModal();
+      expect(component.modalOpen()).toBeTrue();
+
+      component.closeBookingModal();
+      expect(component.modalOpen()).toBeFalse();
+    });
+
+    it('should keep the selected dates when the modal closes', () => {
+      component.checkIn.set(day(10));
+      component.checkOut.set(day(15));
+
+      component.openBookingModal();
+      component.closeBookingModal();
+
+      expect(component.checkIn()).toEqual(day(10));
+      expect(component.checkOut()).toEqual(day(15));
     });
   });
 
@@ -386,36 +435,48 @@ describe('Availability', () => {
 
   describe('parseICal', () => {
     it('should parse a single booked event', () => {
-      component['parseICal'](iCalBooked);
+      component.parseICal(iCal([{ start: iso(day(5)), end: iso(day(8)) }]));
       const ranges = component.bookedRanges();
+
       expect(ranges.length).toBe(1);
-      expect(ranges[0].start.getDate()).toBe(5);
-      expect(ranges[0].end.getDate()).toBe(8);
+      expect(ranges[0].start).toEqual(day(5));
+      expect(ranges[0].end).toEqual(day(8));
     });
 
     it('should parse multiple booked events', () => {
-      component['parseICal'](iCalMultipleEvents);
-      const ranges = component.bookedRanges();
-      expect(ranges.length).toBe(2);
+      component.parseICal(
+        iCal([
+          { start: iso(day(5)), end: iso(day(8)) },
+          { start: iso(day(15)), end: iso(day(17)) },
+        ]),
+      );
+      expect(component.bookedRanges().length).toBe(2);
     });
 
-    it('should return empty array for empty string', () => {
-      component['parseICal']('');
+    it('should normalise parsed dates to local midnight', () => {
+      component.parseICal(iCal([{ start: iso(day(5)), end: iso(day(8)) }]));
+      const { start } = component.bookedRanges()[0];
+
+      expect(start.getHours()).toBe(0);
+      expect(start.getMinutes()).toBe(0);
+    });
+
+    it('should clear ranges for empty, blank and malformed input', () => {
+      component.bookedRanges.set([{ start: day(5), end: day(8) }]);
+      component.parseICal('');
       expect(component.bookedRanges().length).toBe(0);
-    });
 
-    it('should return empty array for whitespace-only string', () => {
-      component['parseICal']('   ');
+      component.bookedRanges.set([{ start: day(5), end: day(8) }]);
+      component.parseICal('   ');
       expect(component.bookedRanges().length).toBe(0);
-    });
 
-    it('should return empty array for malformed data', () => {
-      component['parseICal']('this is not valid iCal data at all');
+      component.bookedRanges.set([{ start: day(5), end: day(8) }]);
+      component.parseICal('this is not valid iCal data at all');
       expect(component.bookedRanges().length).toBe(0);
     });
   });
 
-  // ── fetchAvailability (HTTP) ──────────────────────────────────
+  // ── fetchAvailability ─────────────────────────────────────────
 
   describe('fetchAvailability', () => {
     it('should call HttpClient.get with the iCal URL', () => {
@@ -426,22 +487,29 @@ describe('Availability', () => {
       );
     });
 
-    it('should populate booked ranges after fetch returns data', () => {
-      httpGet.and.returnValue(of(iCalBooked));
+    it('should populate booked ranges from the response', () => {
+      httpGet.and.returnValue(of(iCal([{ start: iso(day(5)), end: iso(day(8)) }])));
       fixture.detectChanges();
+
       expect(component.bookedRanges().length).toBe(1);
+      expect(component.loadFailed()).toBeFalse();
     });
 
-    it('should handle empty response', () => {
-      httpGet.and.returnValue(of(''));
+    it('should keep rendering the calendar when the feed fails', () => {
+      httpGet.and.returnValue(throwError(() => new Error('network down')));
       fixture.detectChanges();
+
+      expect(component.loadFailed()).toBeTrue();
       expect(component.bookedRanges().length).toBe(0);
+      expect(component.daysInMonth().length).toBeGreaterThan(0);
     });
 
-    it('should generate calendar days after fetch', () => {
-      httpGet.and.returnValue(of(iCalBooked));
+    it('should leave every day selectable when the feed fails', () => {
+      httpGet.and.returnValue(throwError(() => new Error('network down')));
       fixture.detectChanges();
-      expect(component.daysInMonth().length).toBeGreaterThan(0);
+      component.currentDate.set(new Date(YEAR, MONTH, 1));
+
+      expect(component.daysInMonth().some((d) => d.isBooked)).toBeFalse();
     });
   });
 });

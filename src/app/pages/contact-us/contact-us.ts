@@ -23,8 +23,11 @@ export class ContactUs {
   private http = inject(HttpClient);
 
   // Spam-protected contact details (split to avoid simple scrapers)
-  private emailParts = ['divl', 'icon.co.za'];
-  private phoneParts = ['+27', '12', '345', '6789'];
+  private emailParts = ['bets', 'myblessing.co.za'];
+  private phoneNumbers = [
+    ['+27', '83', '881', '1734'],
+    ['+27', '83', '324', '3172']
+  ];
   readonly revealedEmail = signal(false);
   readonly revealedPhone = signal(false);
   readonly copyTarget = signal<string | null>(null);
@@ -90,12 +93,12 @@ export class ContactUs {
     return `${this.emailParts[0]}@${this.emailParts[1]}`;
   }
 
-  getPhone(): string {
-    return this.phoneParts.join(' ');
+  getPhones(): string[] {
+    return this.phoneNumbers.map((parts) => parts.join(' '));
   }
 
-  getTelHref(): string {
-    return 'tel:' + this.getPhone().replace(/\s+/g, '');
+  getTelHref(phone: string): string {
+    return 'tel:' + phone.replace(/\s+/g, '');
   }
 
   getMailtoHref(): string {
