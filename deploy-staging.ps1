@@ -1,0 +1,74 @@
+<#
+.SYNOPSIS
+    Build the production bundle and deploy it to the staging server via scp.
+
+.DESCRIPTION
+    Runs `bun run build` (production configuration, per angular.json's
+    defaultConfiguration) and copies everything from
+    dist/blessing-lynnwood/browser to the staging mirror at
+    https://blessing.fjlessing.co.za. Requires an SSH key already trusted by
+    the target host, ideally via a "media-server" Host entry in your SSH
+    config (~/.ssh/config) so no extra flags are needed.
+
+.PARAMETER RemoteHost
+    SSH host (or user@host) to deploy to. Defaults to "media-server".
+
+.PARAMETER RemotePath
+    Absolute path on the remote host to deploy into.
+
+.PARAMETER SkipBuild
+    Skip `bun run build` and deploy whatever is already in dist/.
+
+.EXAMPLE
+    ./deploy-staging.ps1
+
+.EXAMPLE
+    ./deploy-staging.ps1 -SkipBuild
+#>
+[CmdletBinding()]
+param(
+    [string]$RemoteHost = 'media-server',
+    [string]$RemotePath = '/var/www/blessing.fjlessing.co.za/public',
+    [switch]$SkipBuild
+)
+
+$ErrorActionPreference = 'Stop'
+
+$repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+$distDir = Join-Path $repoRoot 'dist/blessing-lynnwood/browser'
+
+Push-Location $repoRoot
+try {
+    if (-not $SkipBuild) {
+        Write-Host "Building production bundle..." -ForegroundColor Cyan
+        bun run build
+        if ($LASTEXITCODE -ne 0) {
+            throw "Build failed with exit code $LASTEXITCODE"
+        }
+    }
+
+    if (-not (Test-Path -LiteralPath $distDir)) {
+        throw "Build output not found at '$distDir'. Run without -SkipBuild first."
+    }
+
+    # Enumerate top-level items ourselves (with -Force so .htaccess is
+    # included) and pass explicit paths to scp, rather than relying on scp to
+    # glob a wildcard — Windows doesn't expand '*' for external commands.
+    $items = Get-ChildItem -LiteralPath $distDir -Force
+    if ($items.Count -eq 0) {
+        throw "'$distDir' is empty, nothing to deploy."
+    }
+
+    $destination = "${RemoteHost}:${RemotePath}"
+    Write-Host "Deploying $($items.Count) item(s) to $destination ..." -ForegroundColor Cyan
+
+    & scp -r $items.FullName $destination
+    if ($LASTEXITCODE -ne 0) {
+        throw "scp failed with exit code $LASTEXITCODE"
+    }
+
+    Write-Host "Deployed to https://blessing.fjlessing.co.za" -ForegroundColor Green
+}
+finally {
+    Pop-Location
+}

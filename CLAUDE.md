@@ -114,6 +114,11 @@ Production output `dist/blessing-lynnwood/browser`, uploaded to Apache shared ho
 `public/.htaccess` rewrites unmatched paths to `index.html` for client routing. Two PHP
 directories ship alongside built assets. No CI — `.github/` holds only Copilot instructions.
 
+`deploy-staging.ps1` builds and scp's `dist/blessing-lynnwood/browser` to the staging mirror
+(`media-server:/var/www/blessing.fjlessing.co.za/public`). Needs an SSH key trusted by that
+host, ideally via a `media-server` entry in `~/.ssh/config`. Run with `-SkipBuild` to redeploy
+an existing build, or `-RemoteHost`/`-RemotePath` to point elsewhere.
+
 ## Gotchas
 
 - Specs are a mix: `availability`, `booking-modal`, `language` (service), `language-switcher`,
