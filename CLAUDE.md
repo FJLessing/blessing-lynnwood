@@ -36,14 +36,17 @@ No lint script, no ESLint config. Prettier configured inline in `package.json`:
 ```
 src/app/
   app.ts / app.html / app.config.ts / app.routes.ts   root shell: header, router-outlet, footer
-  components/        amenity, availability, footer, gallery-carousel, header, language-switcher
+  components/        amenity, availability, booking-modal, footer, gallery-carousel, header,
+                     language-switcher, protected-contact (click-to-reveal email/phone)
   pages/             home, your-stay, gallery, contact-us, privacy-policy,
-                     terms-of-service, cookies-settings, not-found
+                     terms-of-service, not-found
+  services/          language.ts (LanguageService, providedIn: 'root')
   pipes/             last-word-fancy-pipe (wrap final word in script font)
 src/environments/    environment.ts / environment.prod.ts (swapped by production build)
 public/              copied verbatim to build output
   assets/i18n/       en.json, af.json
   assets/images/     gallery/, card/ (nearby places), icons/ (SVG)
+  assets/docs/       House Rules PDF (EN/AF) + PAIA Manual PDF, linked from Your Stay / footer
   ical/index.php     proxy + cache Booking.com iCal feed
   submission/index.php  contact-form mail handler
   .htaccess          SPA rewrite to index.html
@@ -66,9 +69,9 @@ carry same rules — keep in sync if you change them.
 - Class and style bindings, never `ngClass` / `ngStyle`
 - Signals for local state (`set()` / `update()`, never `mutate()`), `computed()` for derived
 - `inject()` for DI, not constructor injection
-- `providedIn: 'root'` for services. None exist yet — state lives in components
+- `providedIn: 'root'` for services. `LanguageService` is the only one so far — most state still lives in components
 - `NgOptimizedImage` for static images. Its required `width`/`height` = why gallery arrays carry explicit pixel dimensions
-- `ChangeDetectionStrategy.OnPush` is target, not reality. `Amenity`, `Availability`, `ContactUs` set it. `Header`, `Footer`, `Home`, `YourStay`, `GalleryCarousel` don't. Set on anything new. Prefer adding when touching old
+- `ChangeDetectionStrategy.OnPush` is target, not reality. `Amenity`, `Availability`, `ContactUs`, `ProtectedContact` set it. `Header`, `Footer`, `Home`, `YourStay`, `GalleryCarousel` don't. Set on anything new. Prefer adding when touching old
 - Component `.css` stays empty unless style genuinely can't be Tailwind class
 
 ### Styling
@@ -100,8 +103,8 @@ Two fonts, Google Fonts in `index.html`: **Outfit** (primary), **Satisfy** (scri
 
 ## External integrations
 
-- **Availability calendar** (`components/availability`) fetches iCal from `https://blessing.fjlessing.co.za/ical/` = `public/ical/index.php` deployed. Proxies Booking.com export, caches to `booking_cache.ics` for 1 hour. Date-range select builds deep link to Booking.com property page
-- **Contact form** POSTs JSON to `/submission/index.php`. Validates, sanitizes, sends via PHP `mail()` to `divl@icon.co.za`. Only works on real host
+- **Availability calendar** (`components/availability`) fetches iCal from `https://blessing.fjlessing.co.za/ical/` = `public/ical/index.php` deployed. Proxies Booking.com export, caches to `booking_cache.ics` for 1 hour. Date-range select builds deep link to Booking.com property page. CORS on that script is restricted to `https://myblessing.co.za` and the staging mirror `https://blessing.fjlessing.co.za`
+- **Contact form** POSTs JSON to `/submission/index.php`. Validates, sanitizes, sends via PHP `mail()` to `bets@myblessing.co.za`. Only works on real host
 - **Google Maps embed** on Your Stay. Key from `environment.googleMapsApiKey`, passed through `DomSanitizer.bypassSecurityTrustResourceUrl`. Key committed in both environment files — public, referrer-restricted
 - **SEO** — `src/index.html` holds meta tags, Open Graph/Twitter cards, big `LodgingBusiness` JSON-LD block (address, coordinates, amenities, reviews). Sync when property details change. SPA, so this is the only static SEO surface
 
@@ -113,7 +116,14 @@ directories ship alongside built assets. No CI — `.github/` holds only Copilot
 
 ## Gotchas
 
-- Specs mostly untouched Angular scaffolding ("should create"). Tests are not a safety net. Verify in browser
+- Specs are a mix: `availability`, `booking-modal`, `language` (service), `language-switcher`,
+  `header`, `gallery-carousel`, `protected-contact`, and `your-stay` have real, substantive test
+  coverage. `home`, `contact-us`, `footer`, `not-found`, and `app` are still close to default
+  Angular scaffolding ("should create"). Don't assume the suite is a safety net for those —
+  verify in browser
 - `GalleryCarousel` wraps Swiper web component. Needs `CUSTOM_ELEMENTS_SCHEMA` + `register()`. Its `reflowDuringExpand` calls `swiper.update()` every frame for ~320ms on purpose — active slide animates width under `slidesPerView: 'auto'`. Remove it and carousel clips
 - Header sticky only on routes with `data: { stickyHeader: true }` — home only right now
+- The canonical business contact is Bets Lessing (`bets@myblessing.co.za`, 083 233 6448) —
+  used everywhere: contact page, legal pages (`ProtectedContact` component), form recipient,
+  and the `LodgingBusiness` JSON-LD in `src/index.html`. Keep all four in sync if it changes
 - Some commit messages Afrikaans. Either language fine

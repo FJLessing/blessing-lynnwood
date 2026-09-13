@@ -1,0 +1,21 @@
+<p class="text-body-1 leading-relaxed">
+  <strong>{{ name() }}</strong>
+</p>
+<p class="text-body-1 leading-relaxed">
+  @if (!revealedEmail()) {
+    <button type="button" class="text-sage-60 hover:text-primary-50 underline" (click)="revealEmail()">
+      {{ 'contactPage.showEmail' | translate }}
+    </button>
+  } @else {
+    <a [href]="mailtoHref()" class="text-sage-60 hover:text-primary-50 underline">{{ email() }}</a>
+  }
+</p>
+<p class="text-body-1 leading-relaxed">
+  @if (!revealedPhone()) {
+    <button type="button" class="text-sage-60 hover:text-primary-50 underline" (click)="revealPhone()">
+      {{ 'contactPage.showPhone' | translate }}
+    </button>
+  } @else {
+    <a [href]="telHref()" class="text-sage-60 hover:text-primary-50 underline">{{ phone() }}</a>
+  }
+</p>

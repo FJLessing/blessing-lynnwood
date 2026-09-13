@@ -1,6 +1,13 @@
 <?php
-// TODO: Replace '*' with final domain (e.g., 'https://myblessing.co.za') for better security.
-header("Access-Control-Allow-Origin: *");
+// Only the production site and staging mirror are allowed to embed this feed.
+$allowed_origins = [
+    'https://myblessing.co.za',
+    'https://blessing.fjlessing.co.za',
+];
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if (in_array($origin, $allowed_origins, true)) {
+    header("Access-Control-Allow-Origin: $origin");
+}
 header("Access-Control-Allow-Methods: GET");
 header("Content-Type: text/calendar; charset=utf-8");
 

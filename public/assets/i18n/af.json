@@ -234,7 +234,7 @@
     "links": {
       "privacy": "Privaatheidsbeleid",
       "terms": "Diensbepalings",
-      "cookies": "Koekie-instellings"
+      "paia": "PAIA-handleiding"
     }
   },
   "contactForm": {
@@ -298,8 +298,7 @@
     },
     "contact": {
       "title": "Kontak Ons",
-      "text": "As jy enige vrae het oor hierdie Privaatheidsbeleid, kontak ons asseblief:",
-      "email": "E-pos"
+      "text": "As jy enige vrae het oor hierdie Privaatheidsbeleid, kontak ons asseblief:"
     }
   },
   "termsOfService": {
@@ -341,53 +340,7 @@
     },
     "contact": {
       "title": "Kontakinligting",
-      "text": "Vir vrae oor hierdie bepalings, kontak ons asseblief:",
-      "email": "E-pos"
-    }
-  },
-  "cookiesSettings": {
-    "title": "Koekie-instellings",
-    "what": {
-      "title": "Wat is Koekies?",
-      "text": "Koekies is klein tekslêers wat op jou toestel gestoor word wanneer jy ons webwerf besoek. Hulle help ons om jou 'n beter blaaiervaring te gee en laat ons toe om te ontleed hoe ons webwerf gebruik word."
-    },
-    "types": {
-      "title": "Tipes Koekies Wat Ons Gebruik",
-      "text": "Ons gebruik verskillende tipes koekies vir verskillende doeleindes. Jy kan jou voorkeure hieronder bestuur:"
-    },
-    "essential": {
-      "title": "Noodsaaklike Koekies",
-      "required": "Altyd Vereis",
-      "description": "Hierdie koekies is nodig vir die webwerf om te funksioneer en kan nie gedeaktiveer word nie.",
-      "session": "Sessiebestuur en sekuriteit",
-      "language": "Taalvoorkeure",
-      "security": "Sekuriteit en bedrogvoorkoming"
-    },
-    "analytics": {
-      "title": "Analitika Koekies",
-      "description": "Hierdie koekies help ons verstaan hoe besoekers ons webwerf gebruik sodat ons dit kan verbeter.",
-      "pageViews": "Volg bladsykyke en gewilde inhoud",
-      "userJourney": "Verstaan gebruiker navigasiepatrone",
-      "performance": "Monitor webwerf prestasie"
-    },
-    "marketing": {
-      "title": "Bemarkingskoekies",
-      "description": "Hierdie koekies word gebruik om jou relevante advertensies te wys en veldtog doeltreffendheid te volg.",
-      "targeting": "Gepersonaliseerde advertensies",
-      "social": "Sosiale media integrasie",
-      "remarketing": "Herbemarkingsveldtogte"
-    },
-    "manage": {
-      "title": "Bestuur Jou Voorkeure",
-      "text": "Jy kan jou koekievoorkeure enige tyd verander. Jou keuses sal gestoor en toegepas word op toekomstige besoeke.",
-      "savePreferences": "Stoor Voorkeure",
-      "acceptAll": "Aanvaar Alles",
-      "rejectAll": "Verwerp Alles"
-    },
-    "contact": {
-      "title": "Vrae Oor Koekies?",
-      "text": "As jy enige vrae het oor ons gebruik van koekies, kontak ons asseblief:",
-      "email": "E-pos"
+      "text": "Vir vrae oor hierdie bepalings, kontak ons asseblief:"
     }
   }
 }

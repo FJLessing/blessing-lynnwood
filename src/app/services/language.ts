@@ -9,8 +9,8 @@ const SUPPORTED: Language[] = ['en', 'af'];
 const FALLBACK: Language = 'en';
 
 /**
- * Declared as an essential cookie on the Cookies Settings page ("Language
- * preferences"), so it needs no consent gate.
+ * Strictly necessary cookie (remembers the visitor's language choice), so it
+ * needs no consent gate.
  */
 const COOKIE_NAME = 'blessing_lang';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;

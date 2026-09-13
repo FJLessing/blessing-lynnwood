@@ -22,11 +22,12 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 - Keep components small and focused on a single responsibility
 - Use `input()` and `output()` functions instead of decorators
-- Set `changeDetection: ChangeDetectionStrategy.OnPush` always
+- Set `changeDetection: ChangeDetectionStrategy.OnPush` on anything new; it's the target for the whole codebase but not yet applied everywhere — don't assume an existing component already has it
 - Use signals for local state; `computed()` for derived state
 - Use `@if`, `@for`, `@switch` native control flow (no `*ngIf`, `*ngFor`, `*ngSwitch`)
 - Bind classes/styles directly (no `ngClass`, `ngStyle`)
-- Prefer external templates for pages; inline for small components
+- Always use external templates (`.ts` + `.html` + `.css`), even for small components — no inline `template`/`styles`
+- Forms use signal-based state with manual `(input)`/`(ngSubmit)` bindings (see `contact-us.ts`), not Reactive Forms and not `ngModel` template-driven forms
 - Use `TranslateModule` when component uses i18n pipes
 
 ### State Management
@@ -73,9 +74,12 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ### Run & Build
 
-- **Dev**: `npm start` (or `bun start`) → http://localhost:4200
-- **Test**: `npm test` (Karma + Jasmine)
-- **Build**: `npm build` → `dist/`
+This project uses **bun** exclusively (`angular.json` sets `cli.packageManager: "bun"`, `bun.lock`
+is committed, there is no `package-lock.json`). Don't suggest `npm`/`yarn` commands.
+
+- **Dev**: `bun start` → http://localhost:4200
+- **Test**: `bun test` (Karma + Jasmine)
+- **Build**: `bun run build` → `dist/blessing-lynnwood/browser`
 
 ## Project-Specific Conventions
 
@@ -93,6 +97,8 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Don't commit CSS to component `.css` files unless truly scoped; use Tailwind
 - Don't forget to add translation keys to both language files
 - Don't use `@Input()` / `@Output()` decorators — use `input()` / `output()` functions
+- Don't reach for Reactive Forms or `ngModel` — this project uses signals + manual event bindings
+- Don't suggest `npm`/`yarn` commands — this project uses `bun` exclusively
 - Don't use `ngClass` / `ngStyle` — use class/style bindings
 
 ## Documentation & Testing

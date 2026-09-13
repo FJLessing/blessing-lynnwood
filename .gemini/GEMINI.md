@@ -21,9 +21,9 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Keep components small and focused on a single responsibility
 - Use `input()` and `output()` functions instead of decorators
 - Use `computed()` for derived state
-- Set `changeDetection: ChangeDetectionStrategy.OnPush` in `@Component` decorator
-- Prefer inline templates for small components
-- Prefer Reactive forms instead of Template-driven ones
+- Set `changeDetection: ChangeDetectionStrategy.OnPush` on any new component; it's the target for the whole codebase but not yet applied everywhere existing
+- Always use external templates (`.ts` + `.html` + `.css`), even for small components — no inline `template`/`styles`
+- Forms use signal-based state with manual `(input)`/`(ngSubmit)` bindings, not Reactive Forms and not `ngModel` template-driven forms
 - Do NOT use `ngClass`, use `class` bindings instead
 - Do NOT use `ngStyle`, use `style` bindings instead
 
@@ -45,3 +45,9 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Use the `providedIn: 'root'` option for singleton services
 - Use the `inject()` function instead of constructor injection
+
+## Tooling
+
+This project uses **bun** exclusively (`angular.json` sets `cli.packageManager: "bun"`, `bun.lock`
+is committed, no `package-lock.json`). Use `bun start`, `bun test`, `bun run build` — don't
+suggest `npm`/`yarn` commands.

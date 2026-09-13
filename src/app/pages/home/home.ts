@@ -294,6 +294,16 @@ export class Home {
       link: 'https://www.menlynpark.co.za/',
     },
     {
+      nameKey: 'nearby.locations.villageWalk',
+      image: 'assets/images/card/village-walk.webp',
+      link: 'https://oldeastprecinct.co.za/old-east-precinct-village-walk',
+    },
+    {
+      nameKey: 'nearby.locations.lynnridgeWalk',
+      image: 'assets/images/card/lynnridge-walk.webp',
+      link: 'https://www.lynnridgewalk.co.za/',
+    },
+    {
       nameKey: 'nearby.locations.voortrekkerMonument',
       image: 'assets/images/card/voortrekker-monument.webp',
       bgColor: 'bg-[#25404d]',

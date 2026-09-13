@@ -234,7 +234,7 @@
     "links": {
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
-      "cookies": "Cookies Settings"
+      "paia": "PAIA Manual"
     }
   },
   "contactForm": {
@@ -298,8 +298,7 @@
     },
     "contact": {
       "title": "Contact Us",
-      "text": "If you have any questions about this Privacy Policy, please contact us:",
-      "email": "Email"
+      "text": "If you have any questions about this Privacy Policy, please contact us:"
     }
   },
   "termsOfService": {
@@ -341,53 +340,7 @@
     },
     "contact": {
       "title": "Contact Information",
-      "text": "For questions about these terms, please contact us:",
-      "email": "Email"
-    }
-  },
-  "cookiesSettings": {
-    "title": "Cookie Settings",
-    "what": {
-      "title": "What Are Cookies?",
-      "text": "Cookies are small text files stored on your device when you visit our website. They help us provide you with a better browsing experience and allow us to analyze how our website is used."
-    },
-    "types": {
-      "title": "Types of Cookies We Use",
-      "text": "We use different types of cookies for various purposes. You can manage your preferences below:"
-    },
-    "essential": {
-      "title": "Essential Cookies",
-      "required": "Always Required",
-      "description": "These cookies are necessary for the website to function and cannot be disabled.",
-      "session": "Session management and security",
-      "language": "Language preferences",
-      "security": "Security and fraud prevention"
-    },
-    "analytics": {
-      "title": "Analytics Cookies",
-      "description": "These cookies help us understand how visitors use our website so we can improve it.",
-      "pageViews": "Track page views and popular content",
-      "userJourney": "Understand user navigation patterns",
-      "performance": "Monitor website performance"
-    },
-    "marketing": {
-      "title": "Marketing Cookies",
-      "description": "These cookies are used to show you relevant advertisements and track campaign effectiveness.",
-      "targeting": "Personalized advertising",
-      "social": "Social media integration",
-      "remarketing": "Remarketing campaigns"
-    },
-    "manage": {
-      "title": "Manage Your Preferences",
-      "text": "You can change your cookie preferences at any time. Your choices will be saved and applied to future visits.",
-      "savePreferences": "Save Preferences",
-      "acceptAll": "Accept All",
-      "rejectAll": "Reject All"
-    },
-    "contact": {
-      "title": "Questions About Cookies?",
-      "text": "If you have any questions about our use of cookies, please contact us:",
-      "email": "Email"
+      "text": "For questions about these terms, please contact us:"
     }
   }
 }

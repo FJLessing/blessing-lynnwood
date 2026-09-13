@@ -96,7 +96,7 @@ if ($checkIn !== '' && $checkOut !== '') {
 }
 
 // Email configuration
-$to = 'divl@icon.co.za'; // Replace with actual recipient email
+$to = 'bets@myblessing.co.za';
 $subject = $isBooking
     ? 'New Booking Enquiry from Blessing Lynnwood'
     : 'New Contact Form Submission from Blessing Lynnwood';
