@@ -60,14 +60,35 @@ try {
     }
 
     $destination = "${RemoteHost}:${RemotePath}"
+
+    # assets/, ical/, and submission/ can be left over from an earlier deploy
+    # under different ownership/permissions. That blocks real writes into them
+    # (not just an attribute-setting quirk — scp reports "dest open
+    # .../ical/index.php: Permission denied", a plain file-write rejection),
+    # even though the parent directory ($RemotePath) is clearly writable, since
+    # new top-level files upload fine. -O (legacy SCP/RCP protocol) alone can't
+    # fix that.
+    #
+    # Removing a directory *entry* only needs write+execute on its parent, not
+    # on the directory's own contents — POSIX checks unlink permission against
+    # the containing directory. We already have that (proven above), so we can
+    # blow away just these three stale directories and let scp recreate them
+    # fresh, owned by the deploy user, which fixes this for good.
+    $staleDirs = @('assets', 'ical', 'submission') | ForEach-Object { "$RemotePath/$_" }
+    Write-Host "Removing stale remote directories: $($staleDirs -join ', ')" -ForegroundColor Yellow
+    $quotedStaleDirs = ($staleDirs | ForEach-Object { "'$_'" }) -join ' '
+    & ssh $RemoteHost "rm -rf $quotedStaleDirs"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to remove stale remote directories (ssh exit code $LASTEXITCODE)"
+    }
+
     Write-Host "Deploying $($items.Count) item(s) to $destination ..." -ForegroundColor Cyan
 
     # -O forces the legacy SCP/RCP protocol. OpenSSH 9.0+ defaults scp to the
     # SFTP protocol, which stat's/setstat's every remote directory it writes
-    # into (permissions, mtime) — that fails with "Permission denied" when an
-    # existing subdirectory (assets/, ical/, submission/) isn't owned by the
-    # deploy user, even though writing files into it works fine. The legacy
-    # protocol just mkdir's and streams file contents, with no attribute dance.
+    # into (permissions, mtime) — harmless here now that the stale directories
+    # are gone and scp creates fresh ones it owns, but kept as a defensive
+    # belt-and-braces measure.
     & scp -O -r $items.FullName $destination
     if ($LASTEXITCODE -ne 0) {
         throw "scp failed with exit code $LASTEXITCODE"
