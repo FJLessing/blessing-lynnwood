@@ -1,8 +1,86 @@
+# Blessing@Lynnwood — Apache config for the built SPA.
+#
+# Deployed verbatim alongside the build output. deploy-staging.ps1 overwrites
+# this file on the staging host with a copy that appends an X-Robots-Tag
+# noindex header; keep this one production-clean.
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Drop the www prefix. Written against %{HTTP_HOST} rather than a hard-coded
+  # domain so the same file is safe on staging — hard-coding myblessing.co.za
+  # here would bounce staging traffic to production.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # No HTTPS-force rule. Staging sits behind Cloudflare, where %{HTTPS} reads
+  # "off" at the origin even for HTTPS clients, which would cause a redirect
+  # loop. TLS is terminated by Cloudflare and by the production host.
+
   RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+
+  # Serve real files and directories untouched (assets, ical/, submission/,
+  # robots.txt, sitemap.xml).
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Hand the known client routes to the SPA. This is an allowlist on purpose:
+  # the previous blind catch-all rewrote *every* unmatched path to index.html
+  # with a 200, so every typo and dead link was a soft 404. Anything not listed
+  # here now falls through to a genuine 404 (see ErrorDocument below), which
+  # still renders the branded NotFound page because Angular's ** route picks it
+  # up. Add new routes here, to app.routes.ts and to sitemap.xml together.
+  RewriteRule ^(your-stay|gallery|contact-us|privacy-policy|terms-of-service)/?$ /index.html [L]
+</IfModule>
+
+# Unknown paths get index.html with a 404 status: correct status code, branded
+# page. Apache preserves the original status when ErrorDocument points at a
+# local path.
+ErrorDocument 404 /index.html
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/json application/ld+json
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/x-javascript
+  AddOutputFilterByType BROTLI_COMPRESS application/json application/ld+json
+  AddOutputFilterByType BROTLI_COMPRESS application/xml application/rss+xml
+  AddOutputFilterByType BROTLI_COMPRESS image/svg+xml font/woff2
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Angular emits content-hashed filenames (outputHashing: "all"), so JS and CSS
+  # can be cached indefinitely — a change produces a new URL.
+  <FilesMatch "\.[0-9a-zA-Z]{8,}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images and fonts are not hashed, so cache for a month, not a year.
+  <FilesMatch "\.(webp|png|jpg|jpeg|gif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # index.html must never be cached, or a deploy leaves visitors pinned to the
+  # previous bundle's hashed asset names.
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Translation files change with copy edits and are fetched at bootstrap.
+  <FilesMatch "\.(json|xml|txt)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
 </IfModule>

@@ -1,4 +1,34 @@
 {
+  "seo": {
+    "home": {
+      "title": "Blessing@Lynnwood | Self-Catering Accommodation in Lynnwood, Pretoria",
+      "description": "Self-catering guest apartment in the secure Lynnwood Gardens Estate, Pretoria. Private multi-room apartment with kitchenette, free WiFi, secure parking and braai facilities."
+    },
+    "yourStay": {
+      "title": "Your Stay | Check-In Times, House Rules & Location | Blessing@Lynnwood",
+      "description": "Everything to know before you arrive at Blessing@Lynnwood: check-in and check-out times, cancellation and child policies, quiet hours, and how to find us in Lynnwood, Pretoria."
+    },
+    "gallery": {
+      "title": "Photo Gallery | Blessing@Lynnwood Self-Catering Apartment, Pretoria",
+      "description": "Browse photos of the Blessing@Lynnwood guest apartment in Pretoria, including the lounge, bedroom, kitchenette, bathroom and outdoor braai area."
+    },
+    "contact": {
+      "title": "Contact Us | Blessing@Lynnwood, Lynnwood Gardens Estate, Pretoria",
+      "description": "Get in touch with Bets Lessing to enquire about or book the Blessing@Lynnwood self-catering apartment in Lynnwood Gardens Estate, Pretoria."
+    },
+    "privacy": {
+      "title": "Privacy Policy | Blessing@Lynnwood",
+      "description": "How Blessing@Lynnwood collects, uses and protects the personal information you share when enquiring about or booking accommodation with us."
+    },
+    "terms": {
+      "title": "Terms of Service | Blessing@Lynnwood",
+      "description": "The booking terms, guest responsibilities and property rules that apply to stays at the Blessing@Lynnwood self-catering apartment in Pretoria."
+    },
+    "notFound": {
+      "title": "Page Not Found | Blessing@Lynnwood",
+      "description": "The page you are looking for could not be found."
+    }
+  },
   "nav": {
     "home": "Home",
     "yourStay": "Your Stay",
@@ -7,7 +37,10 @@
     "checkAvailability": "Check availability",
     "aria": {
       "openMenu": "Open menu",
-      "closeMenu": "Close menu"
+      "closeMenu": "Close menu",
+      "primary": "Primary",
+      "mobile": "Mobile",
+      "footer": "Footer"
     }
   },
   "hero": {
@@ -130,33 +163,14 @@
     }
   },
   "reviews": {
-    "title": "Our previous guests have said...",
-    "items": [
-      {
-        "title": "Exceptional",
-        "text": "This spacious establishment that offers a seperate lounge, seperate toilet and a full bathroom, is in a safe and good area, close to highways, shops and restaurants...",
-        "author": "Laans",
-        "date": "March 2025"
-      },
-      {
-        "title": "Could not have asked for more",
-        "text": "An exceptionally spacious and well-fitted-out apartment in an upmarket and secure residential area. I had a lovely stay with very hospitable hosts. Everything and more than I needed. Could not have asked for better!",
-        "author": "Deon",
-        "date": "March 2025"
-      },
-      {
-        "title": "Superb",
-        "text": "Baie lekker verblyf! Skoon, veilig en gerieflik.",
-        "author": "Gert",
-        "date": "August 2024"
-      }
-    ]
+    "title": "Our previous guests have said..."
   },
   "yourStay": {
     "title": "About your stay",
     "location": {
       "title": "You can find us here:",
-      "button": "Find us on Google Maps"
+      "button": "Find us on Google Maps",
+      "mapTitle": "Google Map showing the location of Blessing@Lynnwood in Lynnwood, Pretoria"
     },
     "info": {
       "title": "What to know about your stay:",
@@ -247,6 +261,7 @@
   "contactPage": {
     "title": "Contact Us",
     "tagline": "Please feel free to",
+    "formHeading": "Send us a message",
     "acceptText": "I accept the",
     "subtitle": "You can easily reach us at any of the following:",
     "addressLabel": "Address",

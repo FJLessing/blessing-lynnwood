@@ -1,0 +1,11 @@
+# https://myblessing.co.za/robots.txt
+#
+# Staging (blessing.fjlessing.co.za) is kept out of the index with an
+# "X-Robots-Tag: noindex" response header applied by deploy-staging.ps1, not by
+# this file. A Disallow would be counterproductive there: a page that cannot be
+# crawled also cannot be read for its noindex directive.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://myblessing.co.za/sitemap.xml

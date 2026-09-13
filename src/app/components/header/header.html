@@ -1,16 +1,19 @@
 <header [class]="isStickyHeader() ? 'header-transparent' : 'header-solid'" class="w-screen z-50">
   <div class="flex items-center justify-end w-full">
     <!-- Logo -->
-    <a class="mr-auto" href="/" title="{{ 'nav.home' | translate }} ">
-
-      <img src="assets/images/horizontal-logo.webp" alt="Blessing Lynnwood Logo"
+    <!-- routerLink, not href="/": this was the only nav link doing a full page
+         reload, re-downloading the bundle on every logo click. alt is the brand
+         name rather than "…Logo" — for a link the alt becomes the accessible
+         name, and "Logo" is noise. -->
+    <a class="mr-auto" routerLink="/" [title]="'nav.home' | translate">
+      <img src="assets/images/horizontal-logo.webp" alt="Blessing@Lynnwood" width="560" height="142"
         class="h-18 w-auto object-contain z-50 relative" />
     </a>
 
     <!-- Desktop Navigation and CTA -->
     <div class="hidden lg:flex max-w-[50vw] ml-auto items-center gap-10">
       <!-- Navigation Links -->
-      <nav class="flex items-center gap-10">
+      <nav class="flex items-center gap-10" [attr.aria-label]="'nav.aria.primary' | translate">
         <a routerLink="/your-stay" class="text-body-1 text-white transition-colors hover:text-sage-50">
           {{ 'nav.yourStay' | translate }}
         </a>
@@ -54,7 +57,8 @@
     [class.translate-x-0]="mobileMenuOpen()" [class.translate-x-full]="!mobileMenuOpen()">
     <div class="flex flex-col h-full justify-center items-center gap-8 px-8">
       <!-- Mobile Navigation Links -->
-      <nav class="flex flex-col items-center gap-8 mb-3 mt-auto">
+      <nav class="flex flex-col items-center gap-8 mb-3 mt-auto"
+        [attr.aria-label]="'nav.aria.mobile' | translate">
         <a routerLink="/" (click)="closeMobileMenu()"
           class="text-heading-3 text-white transition-colors hover:text-sage-50">
           {{ 'nav.home' | translate }}

@@ -1,5 +1,9 @@
 <div class="w-full flex flex-col items-end">
-  <!-- Swiper Container -->
+  <!-- Swiper Container.
+       `priority` is set on the first slide only. It used to be on every slide,
+       which preloaded all 22 gallery images at once — that defeats the point of
+       prioritisation and trips NgOptimizedImage's excessive-preload warning. The
+       rest lazy-load, which is NgOptimizedImage's default when priority is false. -->
   <swiper-container #swiperEl init="false" class="w-full" (mouseenter)="pause()" (mouseleave)="resume()">
     @for (slide of slides(); track $index) {
     <swiper-slide class="w-auto!">
@@ -18,7 +22,7 @@
           [class.object-contain]="$index === currentSlide()"
           [class.object-cover]="$index !== currentSlide()"
           [class.object-center]="$index !== currentSlide()"
-          [alt]="slide.alt" priority>
+          [alt]="slide.alt" [priority]="$index === 0">
         <!-- Overlay for inactive slides -->
         <div class="pointer-events-none absolute inset-0 bg-black/20 transition-opacity duration-300"
           [class.opacity-0]="$index === currentSlide()" [class.opacity-100]="$index !== currentSlide()"></div>

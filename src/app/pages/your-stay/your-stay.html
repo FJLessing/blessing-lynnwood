@@ -7,12 +7,13 @@
     <!-- Map -->
     <div class="w-full h-fit min-h-64 rounded-lg overflow-hidden shadow-elevation bg-gray-200">
       @if (googleMapsUrl) {
-        <iframe class="block min-h-64 h-full" width="100%" height="100%" frameborder="0" style="border: 0" [src]="googleMapsUrl" allowfullscreen
+        <iframe class="block min-h-64 h-full" width="100%" height="100%" frameborder="0" style="border: 0"
+          [title]="'yourStay.location.mapTitle' | translate" [src]="googleMapsUrl" allowfullscreen
           loading="lazy" referrerpolicy="no-referrer-when-downgrade">
         </iframe>
       }
     </div>
-    <a href="https://maps.app.goo.gl/ik4sFu38WHiKzUjS9" target="_blank"
+    <a href="https://maps.app.goo.gl/ik4sFu38WHiKzUjS9" target="_blank" rel="noopener noreferrer"
       class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border-2 border-sage-50 text-sage-60 text-button font-normal transition-colors hover:bg-sage-50 hover:text-white self-start">
       {{ 'yourStay.location.button' | translate }}
       <img src="assets/images/icons/location.svg" class="w-6 h-6 fill-current" alt="" />
@@ -40,9 +41,13 @@
         <div class="grid w-full grid-cols-1 gap-8 md:grid-cols-2">
           @for (translationKey of pairedKeys; track translationKey) {
           <div>
-            <span class="text-subheading-2 whitespace-nowrap underline">
+            <!-- h3, not a styled span. These ten labels are the page's actual
+                 content structure; as spans they were invisible to heading
+                 navigation, leaving the page with an h1, two h2s and nothing
+                 beneath them. Styling is unchanged. -->
+            <h3 class="text-subheading-2 whitespace-nowrap underline">
               {{ (translationKey + '.title') | translate }}
-            </span>
+            </h3>
             @if ((translationKey + '.text' | translate); as translatedText) {
               <p class="mt-4 text-body-1 whitespace-pre-line leading-relaxed"
                 [innerHTML]="translatedText"></p>
@@ -52,9 +57,9 @@
         </div>
         } @else if (item.translationKey; as translationKey) {
         <div class="flex w-full gap-2 sm:gap-5" [class.flex-col]="!item.sameLine" [class.items-center]="item.sameLine">
-          <span class="text-subheading-2 whitespace-nowrap underline">
+          <h3 class="text-subheading-2 whitespace-nowrap underline">
             {{ (translationKey + '.title') | translate }}
-          </span>
+          </h3>
           <p class="text-body-1 whitespace-pre-line leading-relaxed"
             [innerHTML]="(translationKey + '.text') | translate"></p>
         </div>

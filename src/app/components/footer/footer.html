@@ -7,11 +7,15 @@
       <div class="flex justify-end items-center gap-10 lg:w-full">
           <!-- Logo -->
           <div class="logo flex-1 self-end ml-0 mr-auto">
-            <img src="assets/images/footer-logo.webp" alt="Blessing@Lynnwood" width="240" height="96" />
+            <!-- 294x208 are the file's intrinsic dimensions; 240x96 declared a 2.5:1
+           ratio against an actual 1.41:1, reserving the wrong space and shifting
+           layout once the image decodes. -->
+      <img src="assets/images/footer-logo.webp" alt="Blessing@Lynnwood" width="294" height="208"
+        loading="lazy" decoding="async" />
           </div>
 
           <!-- Navigation Links -->
-          <nav class="flex flex-row items-center gap-10">
+          <nav class="flex flex-row items-center gap-10" [attr.aria-label]="'nav.aria.footer' | translate">
             <a [routerLink]="['/your-stay']" class="text-body-1 hover:text-sage-30 transition-colors">{{ 'nav.yourStay' |
               translate }}</a>
             <a [routerLink]="['/gallery']" class="text-body-1 hover:text-sage-30 transition-colors">{{
@@ -46,7 +50,7 @@
           'footer.links.privacy' | translate }}</a>
         <a routerLink="/terms-of-service" class="text-sm hover:text-sage-30 transition-colors underline">{{
           'footer.links.terms' | translate }}</a>
-        <a href="assets/docs/PAIA_Manual_Blessing@Lynnwood.pdf" target="_blank" rel="noopener"
+        <a href="assets/docs/PAIA_Manual_Blessing@Lynnwood.pdf" target="_blank" rel="noopener noreferrer"
           class="text-sm hover:text-sage-30 transition-colors underline">{{
           'footer.links.paia' | translate }}</a>
       </div>

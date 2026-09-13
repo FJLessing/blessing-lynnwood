@@ -1,4 +1,5 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { GalleryCarousel, CarouselSlide } from '../../components/gallery-carousel/gallery-carousel';
@@ -25,10 +26,11 @@ export interface NearbyPlace {
 
 @Component({
   selector: 'app-home',
-  imports: [TranslateModule, RouterLink, GalleryCarousel, Amenity, Availability],
+  imports: [TranslateModule, RouterLink, GalleryCarousel, Amenity, Availability, NgOptimizedImage],
   templateUrl: './home.html',
   styleUrl: './home.css',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
   carouselImages: CarouselSlide[] = [

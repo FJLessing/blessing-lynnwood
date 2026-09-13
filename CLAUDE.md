@@ -36,11 +36,12 @@ No lint script, no ESLint config. Prettier configured inline in `package.json`:
 ```
 src/app/
   app.ts / app.html / app.config.ts / app.routes.ts   root shell: header, router-outlet, footer
+                     routes lazy-load via loadComponent and carry `data.seo`
   components/        amenity, availability, booking-modal, footer, gallery-carousel, header,
                      language-switcher, protected-contact (click-to-reveal email/phone)
   pages/             home, your-stay, gallery, contact-us, privacy-policy,
                      terms-of-service, not-found
-  services/          language.ts (LanguageService, providedIn: 'root')
+  services/          language.ts (LanguageService), seo.ts (SeoService) — both providedIn: 'root'
   pipes/             last-word-fancy-pipe (wrap final word in script font)
 src/environments/    environment.ts / environment.prod.ts (swapped by production build)
 public/              copied verbatim to build output
@@ -106,13 +107,53 @@ Two fonts, Google Fonts in `index.html`: **Outfit** (primary), **Satisfy** (scri
 - **Availability calendar** (`components/availability`) fetches iCal from `https://blessing.fjlessing.co.za/ical/` = `public/ical/index.php` deployed. Proxies Booking.com export, caches to `booking_cache.ics` for 1 hour. Date-range select builds deep link to Booking.com property page. CORS on that script is restricted to `https://myblessing.co.za` and the staging mirror `https://blessing.fjlessing.co.za`
 - **Contact form** POSTs JSON to `/submission/index.php`. Validates, sanitizes, sends via PHP `mail()` to `bets@myblessing.co.za`. Only works on real host
 - **Google Maps embed** on Your Stay. Key from `environment.googleMapsApiKey`, passed through `DomSanitizer.bypassSecurityTrustResourceUrl`. Key committed in both environment files — public, referrer-restricted
-- **SEO** — `src/index.html` holds meta tags, Open Graph/Twitter cards, big `LodgingBusiness` JSON-LD block (address, coordinates, amenities, reviews). Sync when property details change. SPA, so this is the only static SEO surface
+- **SEO** — see the dedicated section below
+
+## SEO
+
+The site is client-rendered with no prerendering, so every SEO signal that varies per page
+has to be written by JavaScript. `services/seo.ts` (`SeoService`) owns title, meta
+description, robots, canonical and the `og:`/`twitter:` mirrors. `App`'s constructor starts
+it; it listens to `NavigationEnd` and `TranslateService.onLangChange`.
+
+- Copy comes from `data.seo.{titleKey,descriptionKey}` on each route, resolved through
+  ngx-translate. A crawler carries no `blessing_lang` cookie, so it falls back to `en` —
+  that is how English stays the indexed language without any `hreflang`
+- `index.html` deliberately has **no** `<link rel="canonical">` and no `meta keywords`.
+  A static canonical would mark all six routes duplicates of the homepage; an absent one
+  lets a crawler self-canonicalise, which is the correct fallback if scripting fails
+- **Three files move together**: `app.routes.ts`, `public/sitemap.xml`, and the rewrite
+  allowlist in `public/.htaccess`. Add a route to one, add it to all three. Miss the
+  `.htaccess` entry and the new route returns a hard 404
+- `environment.siteUrl` builds canonical URLs and must match `sitemap.xml` exactly: the root
+  carries a trailing slash, nothing else does
+- `og:`/`twitter:` updates are for DOM consistency only. Link-preview scrapers don't run JS,
+  so they read the static homepage values out of `index.html` until the site is prerendered
+- **JSON-LD carries no `aggregateRating` and no `starRating`, on purpose.** Google's
+  review-snippet rules say "Don't aggregate reviews or ratings from other websites", and a
+  self-controlled `LocalBusiness` (which `LodgingBusiness` subtypes) is "ineligible for star
+  review feature" when the reviewed entity publishes reviews about itself. The old 4.7/25
+  blended LekkeSlaap and Booking.com scores on different scales. `starRating` means the
+  official TGCSA grading, not a guest average, and the property holds none. The individual
+  `review` nodes stay because they're genuine and visible on-page; Rich Results Test raises
+  a **non-critical warning** about the missing aggregate, which is expected
+- Review content lives in `home.ts`, not the i18n files — guest quotes are verbatim and
+  aren't translated. The JSON-LD mirrors that array; keep the two in sync
+- Staging is kept out of the index by an `X-Robots-Tag: noindex` header that
+  `deploy-staging.ps1` injects into a staging-only copy of `.htaccess`. Never put that
+  header in `public/.htaccess`
 
 ## Deploy
 
 Production output `dist/blessing-lynnwood/browser`, uploaded to Apache shared hosting.
-`public/.htaccess` rewrites unmatched paths to `index.html` for client routing. Two PHP
-directories ship alongside built assets. No CI — `.github/` holds only Copilot instructions.
+`public/.htaccess` rewrites the six known routes to `index.html` for client routing and
+returns a genuine 404 (via `ErrorDocument 404 /index.html`, which preserves the status) for
+anything else — the previous blind catch-all made every dead link a soft 404. It also sets
+compression and cache headers, and strips `www` using `%{HTTP_HOST}` rather than a hardcoded
+domain so the same file is safe on staging. There is deliberately no HTTPS-force rule:
+staging sits behind Cloudflare, where `%{HTTPS}` reads `off` at the origin and would loop.
+Two PHP directories ship alongside built assets. No CI — `.github/` holds only Copilot
+instructions.
 
 `deploy-staging.ps1` builds and scp's `dist/blessing-lynnwood/browser` to the staging mirror
 (`media-server:/var/www/blessing.fjlessing.co.za/public`). Needs an SSH key trusted by that

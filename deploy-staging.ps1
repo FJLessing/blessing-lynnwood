@@ -73,7 +73,47 @@ try {
         throw "scp failed with exit code $LASTEXITCODE"
     }
 
-    Write-Host "Deployed to https://blessing.fjlessing.co.za" -ForegroundColor Green
+    # Staging serves the same pages as production and would otherwise be indexed
+    # as a duplicate site. Overwrite the deployed .htaccess with a copy that adds
+    # an X-Robots-Tag noindex header.
+    #
+    # A header rather than "Disallow: /" in robots.txt, because a disallowed page
+    # is never crawled and so the noindex is never read. "always" so the header
+    # is present on error responses too — including the 404s that ErrorDocument
+    # now returns correctly.
+    #
+    # This lives here rather than in public/.htaccess so the noindex can never
+    # reach production.
+    Write-Host "Applying staging noindex header..." -ForegroundColor Cyan
+
+    $sourceHtaccess = Join-Path $distDir '.htaccess'
+    if (-not (Test-Path -LiteralPath $sourceHtaccess)) {
+        throw "'.htaccess' not found in '$distDir'. Expected it to be copied from public/."
+    }
+
+    $stagingHtaccess = Join-Path ([System.IO.Path]::GetTempPath()) 'blessing-staging.htaccess'
+    $noindexBlock = @'
+
+# --- Injected by deploy-staging.ps1. Staging only; never deploy to production. ---
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+'@
+
+    try {
+        $content = Get-Content -LiteralPath $sourceHtaccess -Raw
+        Set-Content -LiteralPath $stagingHtaccess -Value ($content + $noindexBlock) -NoNewline
+        & scp -O $stagingHtaccess "${RemoteHost}:${RemotePath}/.htaccess"
+        if ($LASTEXITCODE -ne 0) {
+            throw "scp of the staging .htaccess failed with exit code $LASTEXITCODE"
+        }
+    }
+    finally {
+        Remove-Item -LiteralPath $stagingHtaccess -ErrorAction SilentlyContinue
+    }
+
+    Write-Host "Deployed to https://blessing.fjlessing.co.za (noindex)" -ForegroundColor Green
+    Write-Host "Verify: curl -sSI https://blessing.fjlessing.co.za/ | Select-String X-Robots-Tag" -ForegroundColor DarkGray
 }
 finally {
     Pop-Location

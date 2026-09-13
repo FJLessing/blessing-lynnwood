@@ -8,19 +8,16 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="manifest" href="site.webmanifest" />
 
-    <!-- SEO Meta Tags -->
+    <!-- Homepage fallbacks; SeoService overwrites per route. No canonical and no
+         keywords here on purpose — see src/app/services/seo.ts. -->
     <meta
       name="description"
       content="Experience comfortable self-catering accommodation at Blessing@Lynnwood in the secure Lynnwood Gardens Estate, Pretoria. Fully equipped kitchenette, secure parking, WiFi & more."
     />
-    <meta
-      name="keywords"
-      content="Pretoria accommodation, Lynnwood self-catering, Pretoria guesthouse, Lynnwood Gardens Estate, secure accommodation Pretoria, self-catering apartment Pretoria, business accommodation Pretoria"
-    />
     <meta name="author" content="Blessing@Lynnwood" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://myblessing.co.za" />
 
     <!-- Open Graph Meta Tags -->
     <meta
@@ -31,7 +28,7 @@
       property="og:description"
       content="Unwind in our peaceful self-catering accommodation in Lynnwood Gardens Estate. Perfect for business trips, events, or leisure stays with secure parking and modern amenities."
     />
-    <meta property="og:type" content="business.business" />
+    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://myblessing.co.za" />
     <meta property="og:image" content="https://myblessing.co.za/assets/images/hero-image.webp" />
     <meta property="og:image:alt" content="Blessing@Lynnwood accommodation exterior view" />
@@ -61,150 +58,152 @@
       rel="stylesheet"
     />
 
-    <!-- JSON-LD Structured Data -->
+    <!-- No aggregateRating/starRating by design; reviews mirror the `reviews`
+         array in src/app/pages/home/home.ts. See the SEO section of CLAUDE.md. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LodgingBusiness",
-        "name": "Blessing@Lynnwood",
-        "description": "Comfortable self-catering accommodation in the secure Lynnwood Gardens Estate, Pretoria. Perfect for business trips, events, or leisure stays.",
-        "url": "https://myblessing.co.za",
-        "telephone": "+27-83-233-6448",
-        "email": "bets@myblessing.co.za",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "358 Elizabeth Grove South",
-          "addressLocality": "Pretoria",
-          "addressRegion": "Gauteng",
-          "postalCode": "0081",
-          "addressCountry": "ZA"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -25.760090559877074,
-          "longitude": 28.263137327236652
-        },
-        "image": [
-          "https://myblessing.co.za/assets/images/hero-image.webp",
-          "https://myblessing.co.za/assets/images/availability.webp"
-        ],
-        "priceRange": "$$",
-        "currenciesAccepted": ["ZAR", "USD", "EUR"],
-        "paymentAccepted": ["Cash", "Credit Card", "Bank Transfer"],
-        "checkinTime": "14:00",
-        "checkoutTime": "11:00",
-        "petsAllowed": false,
-        "smokingAllowed": false,
-        "amenityFeature": [
+        "@graph": [
           {
-            "@type": "LocationFeatureSpecification",
-            "name": "Free WiFi",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Parking",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Kitchen",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Air Conditioning",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "TV",
-            "value": true
-          },
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "BBQ Facilities",
-            "value": true
-          }
-        ],
-        "starRating": {
-          "@type": "Rating",
-          "ratingValue": "4.5"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.7",
-          "reviewCount": "25",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "review": [
-          {
-            "@type": "Review",
-            "author": {
-              "@type": "Person",
-              "name": "Deon"
+            "@type": "LodgingBusiness",
+            "@id": "https://myblessing.co.za/#lodging",
+            "name": "Blessing@Lynnwood",
+            "description": "Comfortable self-catering accommodation in the secure Lynnwood Gardens Estate, Pretoria. Perfect for business trips, events, or leisure stays.",
+            "url": "https://myblessing.co.za",
+            "telephone": "+27-83-233-6448",
+            "email": "bets@myblessing.co.za",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "358 Elizabeth Grove South",
+              "addressLocality": "Pretoria",
+              "addressRegion": "Gauteng",
+              "postalCode": "0081",
+              "addressCountry": "ZA"
             },
-            "datePublished": "2025-03-01",
-            "reviewBody": "An exceptionally spacious and well-fitted-out apartment in an upmarket and secure residential area. I had a lovely stay with very hospitable hosts. Everything and more than I needed. Could not have asked for better!",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5"
-            }
-          },
-          {
-            "@type": "Review",
-            "author": {
-              "@type": "Person",
-              "name": "Laans"
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -25.760090559877074,
+              "longitude": 28.263137327236652
             },
-            "datePublished": "2025-03-15",
-            "reviewBody": "This spacious establishment that offers a seperate lounge, seperate toilet and a full bathroom, is in a safe and good area, close to highways, shops and restaurants...",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": "5",
-              "bestRating": "5"
-            }
-          }
-        ],
-        "containsPlace": [
-          {
-            "@type": "Accommodation",
-            "name": "Self-Catering Apartment",
-            "description": "Spacious self-catering apartment with kitchenette, private bathroom, and modern amenities",
-            "occupancy": {
-              "@type": "QuantitativeValue",
-              "maxValue": 4,
-              "unitText": "persons"
-            }
-          }
-        ],
-        "nearbyAttraction": [
-          {
-            "@type": "TouristAttraction",
-            "name": "Union Buildings",
-            "description": "Historic government buildings and gardens"
+            "image": [
+              "https://myblessing.co.za/assets/images/hero-image.webp",
+              "https://myblessing.co.za/assets/images/availability.webp"
+            ],
+            "priceRange": "ZAR",
+            "currenciesAccepted": ["ZAR"],
+            "paymentAccepted": ["Cash", "Credit Card", "Bank Transfer"],
+            "checkinTime": "14:00",
+            "checkoutTime": "11:00",
+            "petsAllowed": false,
+            "smokingAllowed": false,
+            "amenityFeature": [
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Free WiFi",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Parking",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Kitchen",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "Air Conditioning",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "TV",
+                "value": true
+              },
+              {
+                "@type": "LocationFeatureSpecification",
+                "name": "BBQ Facilities",
+                "value": true
+              }
+            ],
+            "review": [
+              {
+                "@type": "Review",
+                "name": "Exceptional",
+                "author": {
+                  "@type": "Person",
+                  "name": "Laans"
+                },
+                "datePublished": "2025-03",
+                "reviewBody": "This spacious establishment that offers a seperate lounge, seperate toilet and a full bathroom, is in a safe and good area, close to highways, shops and restaurants...",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": "5",
+                  "bestRating": "5",
+                  "worstRating": "1"
+                }
+              },
+              {
+                "@type": "Review",
+                "name": "Could not have asked for more",
+                "author": {
+                  "@type": "Person",
+                  "name": "Deon"
+                },
+                "datePublished": "2025-03",
+                "reviewBody": "An exceptionally spacious and well-fitted-out apartment in an upmarket and secure residential area. I had a lovely stay with very hospitable hosts. Everything and more than I needed. Could not have asked for better!",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": "5",
+                  "bestRating": "5",
+                  "worstRating": "1"
+                }
+              },
+              {
+                "@type": "Review",
+                "name": "Superb",
+                "author": {
+                  "@type": "Person",
+                  "name": "Gert"
+                },
+                "datePublished": "2024-08",
+                "inLanguage": "af",
+                "reviewBody": "Baie lekker verblyf! Skoon, veilig en gerieflik.",
+                "reviewRating": {
+                  "@type": "Rating",
+                  "ratingValue": "5",
+                  "bestRating": "5",
+                  "worstRating": "1"
+                }
+              }
+            ],
+            "containsPlace": [
+              {
+                "@type": "Accommodation",
+                "name": "Self-Catering Apartment",
+                "description": "Spacious self-catering apartment with kitchenette, private bathroom, and modern amenities",
+                "occupancy": {
+                  "@type": "QuantitativeValue",
+                  "maxValue": 4,
+                  "unitText": "persons"
+                }
+              }
+            ],
+            "sameAs": [
+              "https://www.facebook.com/blessinglynnwood",
+              "https://www.instagram.com/blessinglynnwood"
+            ]
           },
           {
-            "@type": "ShoppingCenter",
-            "name": "Brooklyn Mall",
-            "description": "Premier shopping destination"
-          },
-          {
-            "@type": "ShoppingCenter",
-            "name": "Menlyn Mall",
-            "description": "Large shopping and entertainment complex"
-          },
-          {
-            "@type": "PerformingArtsTheater",
-            "name": "Fairtree Atterbury Theatre",
-            "description": "Live theatre performances"
+            "@type": "WebSite",
+            "@id": "https://myblessing.co.za/#website",
+            "url": "https://myblessing.co.za/",
+            "name": "Blessing@Lynnwood",
+            "inLanguage": "en-ZA",
+            "publisher": { "@id": "https://myblessing.co.za/#lodging" }
           }
-        ],
-        "sameAs": [
-          "https://www.facebook.com/blessinglynnwood",
-          "https://www.instagram.com/blessinglynnwood"
         ]
       }
     </script>

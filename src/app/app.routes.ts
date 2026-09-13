@@ -1,41 +1,72 @@
 import { Routes } from '@angular/router';
-import { Home } from './pages/home/home';
-import { YourStay } from './pages/your-stay/your-stay';
-import { ContactUs } from './pages/contact-us/contact-us';
-import { GalleryPage } from './pages/gallery/gallery';
-import { PrivacyPolicy } from './pages/privacy-policy/privacy-policy';
-import { TermsOfService } from './pages/terms-of-service/terms-of-service';
-import { NotFound } from './pages/not-found/not-found';
 
+/**
+ * Routes lazy-load so each page is its own chunk — eager imports put all seven
+ * pages, Swiper and ical.js into the initial bundle.
+ *
+ * `data.seo` drives SeoService (title, description, canonical). Keys resolve
+ * through ngx-translate and must exist in both en.json and af.json.
+ *
+ * Adding a route here also means updating public/sitemap.xml and the rewrite
+ * allowlist in public/.htaccess, which is what keeps unknown paths returning a
+ * genuine 404 instead of a soft one.
+ */
 export const routes: Routes = [
   {
     path: '',
-    component: Home,
-    data: { stickyHeader: true },
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+    data: {
+      stickyHeader: true,
+      seo: { titleKey: 'seo.home.title', descriptionKey: 'seo.home.description' },
+    },
   },
   {
     path: 'your-stay',
-    component: YourStay,
+    loadComponent: () => import('./pages/your-stay/your-stay').then((m) => m.YourStay),
+    data: {
+      seo: { titleKey: 'seo.yourStay.title', descriptionKey: 'seo.yourStay.description' },
+    },
   },
   {
     path: 'contact-us',
-    component: ContactUs,
+    loadComponent: () => import('./pages/contact-us/contact-us').then((m) => m.ContactUs),
+    data: {
+      seo: { titleKey: 'seo.contact.title', descriptionKey: 'seo.contact.description' },
+    },
   },
   {
     path: 'gallery',
-    component: GalleryPage,
+    loadComponent: () => import('./pages/gallery/gallery').then((m) => m.GalleryPage),
+    data: {
+      seo: { titleKey: 'seo.gallery.title', descriptionKey: 'seo.gallery.description' },
+    },
   },
   {
     path: 'privacy-policy',
-    component: PrivacyPolicy,
+    loadComponent: () =>
+      import('./pages/privacy-policy/privacy-policy').then((m) => m.PrivacyPolicy),
+    data: {
+      seo: { titleKey: 'seo.privacy.title', descriptionKey: 'seo.privacy.description' },
+    },
   },
   {
     path: 'terms-of-service',
-    component: TermsOfService,
+    loadComponent: () =>
+      import('./pages/terms-of-service/terms-of-service').then((m) => m.TermsOfService),
+    data: {
+      seo: { titleKey: 'seo.terms.title', descriptionKey: 'seo.terms.description' },
+    },
   },
   // Everything else goes to:
   {
     path: '**',
-    component: NotFound,
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+    data: {
+      seo: {
+        titleKey: 'seo.notFound.title',
+        descriptionKey: 'seo.notFound.description',
+        indexable: false,
+      },
+    },
   },
 ];

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hand-maintained. Add an entry here whenever a route is added to
+  src/app/app.routes.ts, and to the rewrite allowlist in public/.htaccess.
+
+  URLs must match the canonical values emitted by SeoService exactly: the origin
+  comes from environment.prod.ts `siteUrl`, the root carries a trailing slash and
+  no other path does.
+
+  No <lastmod>, <changefreq> or <priority>. Google ignores the latter two
+  outright, and a hand-maintained <lastmod> goes stale quickly — Google discards
+  lastmod values it does not trust, so a wrong one is worse than none.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://myblessing.co.za/</loc>
+  </url>
+  <url>
+    <loc>https://myblessing.co.za/your-stay</loc>
+  </url>
+  <url>
+    <loc>https://myblessing.co.za/gallery</loc>
+  </url>
+  <url>
+    <loc>https://myblessing.co.za/contact-us</loc>
+  </url>
+  <url>
+    <loc>https://myblessing.co.za/privacy-policy</loc>
+  </url>
+  <url>
+    <loc>https://myblessing.co.za/terms-of-service</loc>
+  </url>
+</urlset>

@@ -1,4 +1,34 @@
 {
+  "seo": {
+    "home": {
+      "title": "Blessing@Lynnwood | Selfsorg-akkommodasie in Lynnwood, Pretoria",
+      "description": "Selfsorg-gastewoonstel in die veilige Lynnwood Gardens Landgoed, Pretoria. Privaat meerkamer-woonstel met kombuisie, gratis WiFi, veilige parkering en braaigeriewe."
+    },
+    "yourStay": {
+      "title": "Jou Verblyf | Inklooktye, Huisreëls en Ligging | Blessing@Lynnwood",
+      "description": "Alles wat jy moet weet voor jy by Blessing@Lynnwood aankom: in- en uitklooktye, kansellasie- en kinderbeleide, stiltetye, en hoe om ons in Lynnwood, Pretoria te vind."
+    },
+    "gallery": {
+      "title": "Fotogalery | Blessing@Lynnwood Selfsorg-woonstel, Pretoria",
+      "description": "Blaai deur foto's van die Blessing@Lynnwood gastewoonstel in Pretoria, insluitend die sitkamer, slaapkamer, kombuisie, badkamer en buite-braaigebied."
+    },
+    "contact": {
+      "title": "Kontak Ons | Blessing@Lynnwood, Lynnwood Gardens Landgoed, Pretoria",
+      "description": "Kontak Bets Lessing om navraag te doen oor of die Blessing@Lynnwood selfsorg-woonstel in Lynnwood Gardens Landgoed, Pretoria te bespreek."
+    },
+    "privacy": {
+      "title": "Privaatheidsbeleid | Blessing@Lynnwood",
+      "description": "Hoe Blessing@Lynnwood die persoonlike inligting versamel, gebruik en beskerm wat jy deel wanneer jy navraag doen oor of akkommodasie by ons bespreek."
+    },
+    "terms": {
+      "title": "Diensvoorwaardes | Blessing@Lynnwood",
+      "description": "Die besprekingsvoorwaardes, gasteverantwoordelikhede en eiendomsreëls wat geld vir verblyf by die Blessing@Lynnwood selfsorg-woonstel in Pretoria."
+    },
+    "notFound": {
+      "title": "Bladsy Nie Gevind Nie | Blessing@Lynnwood",
+      "description": "Die bladsy wat jy soek kon nie gevind word nie."
+    }
+  },
   "nav": {
     "home": "Tuis",
     "yourStay": "Jou Verblyf",
@@ -7,7 +37,10 @@
     "checkAvailability": "Beskikbaarheid",
     "aria": {
       "openMenu": "Open kieslys",
-      "closeMenu": "Maak kieslys toe"
+      "closeMenu": "Maak kieslys toe",
+      "primary": "Hoof",
+      "mobile": "Mobiel",
+      "footer": "Voetstuk"
     }
   },
   "hero": {
@@ -130,33 +163,14 @@
     }
   },
   "reviews": {
-    "title": "Ons vorige gaste het gesê...",
-    "items": [
-      {
-        "title": "Uitsonderlik",
-        "text": "Hierdie ruim inrigting wat 'n aparte sitkamer, aparte toilet en 'n volledige badkamer bied, is in 'n veilige en goeie area, naby hoofweë, winkels en restaurante...",
-        "author": "Laans",
-        "date": "Maart 2025"
-      },
-      {
-        "title": "Kon nie meer gevra het nie",
-        "text": "'n Uitsonderlike ruim en goed toegeruste woonstel in 'n luukse en veilige residensiële area. Ek het 'n heerlike verblyf gehad met baie gasvrye gashere. Alles en meer as wat ek nodig gehad het. Kon nie beter gevra het nie!",
-        "author": "Deon",
-        "date": "Maart 2025"
-      },
-      {
-        "title": "Uitstekend",
-        "text": "Baie lekker verblyf! Skoon, veilig en gerieflik.",
-        "author": "Gert",
-        "date": "Augustus 2024"
-      }
-    ]
+    "title": "Ons vorige gaste het gesê..."
   },
   "yourStay": {
     "title": "Oor jou verblyf",
     "location": {
       "title": "Jy kan ons hier vind:",
-      "button": "Vind ons op Google Maps"
+      "button": "Vind ons op Google Maps",
+      "mapTitle": "Google-kaart wat die ligging van Blessing@Lynnwood in Lynnwood, Pretoria wys"
     },
     "info": {
       "title": "Wat om te weet oor jou verblyf:",
@@ -247,6 +261,7 @@
   "contactPage": {
     "title": "Kontak Ons",
     "tagline": "Voel vry om",
+    "formHeading": "Stuur vir ons 'n boodskap",
     "acceptText": "Ek aanvaar die",
     "subtitle": "Gebruik die vorm of die kontakbesonderhede hieronder.",
     "addressLabel": "Adres",
