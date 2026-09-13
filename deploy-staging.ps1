@@ -62,7 +62,13 @@ try {
     $destination = "${RemoteHost}:${RemotePath}"
     Write-Host "Deploying $($items.Count) item(s) to $destination ..." -ForegroundColor Cyan
 
-    & scp -r $items.FullName $destination
+    # -O forces the legacy SCP/RCP protocol. OpenSSH 9.0+ defaults scp to the
+    # SFTP protocol, which stat's/setstat's every remote directory it writes
+    # into (permissions, mtime) — that fails with "Permission denied" when an
+    # existing subdirectory (assets/, ical/, submission/) isn't owned by the
+    # deploy user, even though writing files into it works fine. The legacy
+    # protocol just mkdir's and streams file contents, with no attribute dance.
+    & scp -O -r $items.FullName $destination
     if ($LASTEXITCODE -ne 0) {
         throw "scp failed with exit code $LASTEXITCODE"
     }
