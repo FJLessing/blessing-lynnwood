@@ -16,7 +16,9 @@
     <a href="https://maps.app.goo.gl/ik4sFu38WHiKzUjS9" target="_blank" rel="noopener noreferrer"
       class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border-2 border-sage-50 text-sage-60 text-button font-normal transition-colors hover:bg-sage-50 hover:text-white self-start">
       {{ 'yourStay.location.button' | translate }}
-      <img src="assets/images/icons/location.svg" class="w-6 h-6 fill-current" alt="" />
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 12C12.55 12 13.0208 11.8042 13.4125 11.4125C13.8042 11.0208 14 10.55 14 10C14 9.45 13.8042 8.97917 13.4125 8.5875C13.0208 8.19583 12.55 8 12 8C11.45 8 10.9792 8.19583 10.5875 8.5875C10.1958 8.97917 10 9.45 10 10C10 10.55 10.1958 11.0208 10.5875 11.4125C10.9792 11.8042 11.45 12 12 12ZM12 19.35C14.0333 17.4833 15.5417 15.7875 16.525 14.2625C17.5083 12.7375 18 11.3833 18 10.2C18 8.38333 17.4208 6.89583 16.2625 5.7375C15.1042 4.57917 13.6833 4 12 4C10.3167 4 8.89583 4.57917 7.7375 5.7375C6.57917 6.89583 6 8.38333 6 10.2C6 11.3833 6.49167 12.7375 7.475 14.2625C8.45833 15.7875 9.96667 17.4833 12 19.35ZM12 22C9.31667 19.7167 7.3125 17.5958 5.9875 15.6375C4.6625 13.6792 4 11.8667 4 10.2C4 7.7 4.80417 5.70833 6.4125 4.225C8.02083 2.74167 9.88333 2 12 2C14.1167 2 15.9792 2.74167 17.5875 4.225C19.1958 5.70833 20 7.7 20 10.2C20 11.8667 19.3375 13.6792 18.0125 15.6375C16.6875 17.5958 14.6833 19.7167 12 22Z" />
+      </svg>
     </a>
   </div>
 
@@ -45,7 +47,7 @@
                  content structure; as spans they were invisible to heading
                  navigation, leaving the page with an h1, two h2s and nothing
                  beneath them. Styling is unchanged. -->
-            <h3 class="text-subheading-2 whitespace-nowrap underline">
+            <h3 class="text-subheading-2 underline">
               {{ (translationKey + '.title') | translate }}
             </h3>
             @if ((translationKey + '.text' | translate); as translatedText) {
@@ -57,7 +59,7 @@
         </div>
         } @else if (item.translationKey; as translationKey) {
         <div class="flex w-full gap-2 sm:gap-5" [class.flex-col]="!item.sameLine" [class.items-center]="item.sameLine">
-          <h3 class="text-subheading-2 whitespace-nowrap underline">
+          <h3 class="text-subheading-2 underline" [class.whitespace-nowrap]="item.sameLine">
             {{ (translationKey + '.title') | translate }}
           </h3>
           @if (!item.titleOnly) {

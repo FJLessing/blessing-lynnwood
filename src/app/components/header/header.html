@@ -1,4 +1,4 @@
-<header [class]="isStickyHeader() ? 'header-transparent' : 'header-solid'" class="w-screen z-50">
+<header [class]="isStickyHeader() ? 'header-transparent' : 'header-solid'" class="w-full z-50">
   <div class="flex items-center justify-end w-full">
     <!-- Logo -->
     <!-- routerLink, not href="/": this was the only nav link doing a full page
@@ -35,7 +35,7 @@
     </div>
 
     <!-- Mobile Menu Button -->
-    <button class="lg:hidden relative z-50 w-10 h-10 flex flex-col justify-center items-center gap-1.5 mr-8"
+    <button class="lg:hidden relative z-50 w-10 h-10 flex flex-col justify-center items-center gap-1.5 shrink-0 ml-4 md:mr-8"
       (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()"
       [attr.aria-label]="(mobileMenuOpen() ? 'nav.aria.closeMenu' : 'nav.aria.openMenu') | translate">
       <!-- Hamburger Lines -->
@@ -48,7 +48,7 @@
     </button>
 
     <!-- Language Switcher -->
-    <app-language-switcher class="ml-8"></app-language-switcher>
+    <app-language-switcher class="ml-8 hidden md:block"></app-language-switcher>
 
   </div>
 
