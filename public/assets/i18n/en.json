@@ -20,9 +20,9 @@
       "title": "Privacy Policy | Blessing@Lynnwood",
       "description": "How Blessing@Lynnwood collects, uses and protects the personal information you share when enquiring about or booking accommodation with us."
     },
-    "terms": {
-      "title": "Terms of Service | Blessing@Lynnwood",
-      "description": "The booking terms, guest responsibilities and property rules that apply to stays at the Blessing@Lynnwood self-catering apartment in Pretoria."
+    "policies": {
+      "title": "Policies and Rules | Blessing@Lynnwood",
+      "description": "The booking, cancellation, arrival, security, parking and house rules that apply to stays at the Blessing@Lynnwood self-catering apartment in Pretoria."
     },
     "notFound": {
       "title": "Page Not Found | Blessing@Lynnwood",
@@ -163,7 +163,7 @@
     }
   },
   "reviews": {
-    "title": "Our previous guests have said..."
+    "title": "Our guests' feedback..."
   },
   "yourStay": {
     "title": "About your stay",
@@ -247,7 +247,7 @@
   "footer": {
     "links": {
       "privacy": "Privacy Policy",
-      "terms": "Terms of Service",
+      "policies": "Policies and Rules",
       "paia": "PAIA Manual"
     }
   },
@@ -289,46 +289,13 @@
     "lastUpdatedDate": "24 December 2026",
     "languageNotice": "This policy is currently available in English only."
   },
-  "termsOfService": {
-    "title": "Terms of Service",
+  "policiesAndRules": {
+    "title": "Policies and Rules",
     "lastUpdated": "Last Updated",
-    "lastUpdatedDate": "December 2026",
-    "acceptance": {
-      "title": "Acceptance of Terms",
-      "text": "By booking accommodation with Blessing@Lynnwood, you agree to comply with and be bound by these Terms of Service. If you do not agree with these terms, please do not use our services."
-    },
-    "bookingTerms": {
-      "title": "Booking Terms",
-      "text": "The following terms apply to all bookings:",
-      "confirmation": "All bookings are subject to availability and confirmation",
-      "payment": "Full payment is required to secure your booking",
-      "cancellation": "Cancellation policies vary by booking type and date",
-      "noShow": "No-show bookings may result in forfeiture of payment"
-    },
-    "guestResponsibilities": {
-      "title": "Guest Responsibilities",
-      "text": "As a guest, you are responsible for:",
-      "respectProperty": "Treating the property and its contents with respect",
-      "followRules": "Following all property rules and local regulations",
-      "liability": "Any damage caused during your stay",
-      "checkInOut": "Adhering to check-in and check-out times"
-    },
-    "propertyRules": {
-      "title": "Property Rules",
-      "text": "The following rules apply to all guests:",
-      "noSmoking": "Smoking is only permitted in the braai (BBQ) area",
-      "noPets": "Pets are not allowed",
-      "noParties": "Parties and events are not permitted",
-      "quietHours": "Quiet hours are enforced between 23:00 and 05:00",
-      "maxOccupancy": "Maximum occupancy limits must be respected"
-    },
-    "limitation": {
-      "title": "Limitation of Liability",
-      "text": "Blessing@Lynnwood's liability is limited to the amount paid for your accommodation. We are not responsible for any indirect, incidental, or consequential damages."
-    },
+    "lastUpdatedDate": "24 December 2026",
     "contact": {
       "title": "Contact Information",
-      "text": "For questions about these terms, please contact us:"
+      "text": "For questions about these policies and rules, please contact us:"
     }
   }
 }

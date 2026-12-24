@@ -32,7 +32,7 @@
   # here now falls through to a genuine 404 (see ErrorDocument below), which
   # still renders the branded NotFound page because Angular's ** route picks it
   # up. Add new routes here, to app.routes.ts and to sitemap.xml together.
-  RewriteRule ^(your-stay|gallery|contact-us|privacy-policy|terms-of-service)/?$ /index.html [L]
+  RewriteRule ^(your-stay|gallery|contact-us|privacy-policy|policies-and-rules)/?$ /index.html [L]
 </IfModule>
 
 # Unknown paths get index.html with a 404 status: correct status code, branded

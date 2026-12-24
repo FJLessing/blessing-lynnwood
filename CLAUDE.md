@@ -40,7 +40,7 @@ src/app/
   components/        amenity, availability, booking-modal, footer, gallery-carousel, header,
                      language-switcher, legal-table, protected-contact (click-to-reveal email/phone)
   pages/             home, your-stay, gallery, contact-us, privacy-policy,
-                     terms-of-service, not-found
+                     policies-and-rules, not-found
   services/          language.ts (LanguageService), seo.ts (SeoService) — both providedIn: 'root'
   pipes/             last-word-fancy-pipe (wrap final word in script font)
 src/environments/    environment.ts / environment.prod.ts (swapped by production build)
@@ -108,6 +108,7 @@ Two fonts, Google Fonts in `index.html`: **Outfit** (primary), **Satisfy** (scri
 - Everything in `public/` is published, so keep Word files in `docs/legal-source/`, never `public/assets/docs/`. That folder is gitignored because this repo is public, never commit it
 - PDFs keep fixed names (`house-rules-en.pdf`, `house-rules-af.pdf`, `paia-manual.pdf`) and are replaced in place. `.htaccess` makes browsers revalidate them
 - The privacy policy text lives in `pages/privacy-policy`, not the i18n files: it is English only, and i18n files load on every page. Keep it verbatim with `privacy-policy.docx` and update `privacyPolicy.lastUpdatedDate` in both languages
+- The Policies and Rules page (`pages/policies-and-rules/policy-sections.ts`) carries the same rules as the House Rules PDFs, verbatim, in both languages. Change the page and both PDFs together
 - The guestroom house rules (`Huisreels gastekamer`) aren't published, the site only offers the apartment
 
 ## External integrations
@@ -182,7 +183,7 @@ an existing build, or `-RemoteHost`/`-RemotePath` to point elsewhere.
 - `GalleryCarousel` wraps Swiper web component. Needs `CUSTOM_ELEMENTS_SCHEMA` + `register()`. Its `reflowDuringExpand` calls `swiper.update()` every frame for ~320ms on purpose — active slide animates width under `slidesPerView: 'auto'`. Remove it and carousel clips
 - Header sticky only on routes with `data: { stickyHeader: true }` — home only right now
 - The canonical business contact is Bets Lessing (`betsles@myblessing.co.za`, 083 881 1734) —
-  used everywhere: contact page, terms page (`ProtectedContact` component), privacy page, form
+  used everywhere: contact page, Policies and Rules page (`ProtectedContact` component), privacy page, form
   recipient, the `LodgingBusiness` JSON-LD in `src/index.html`, and the PAIA manual. Keep all six
   in sync if it changes. The privacy page names ID (Div) Lessing as Information Officer.
   The contact page also lists a valid second number, 083 324 3172

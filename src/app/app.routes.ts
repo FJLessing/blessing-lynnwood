@@ -50,11 +50,11 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'terms-of-service',
+    path: 'policies-and-rules',
     loadComponent: () =>
-      import('./pages/terms-of-service/terms-of-service').then((m) => m.TermsOfService),
+      import('./pages/policies-and-rules/policies-and-rules').then((m) => m.PoliciesAndRules),
     data: {
-      seo: { titleKey: 'seo.terms.title', descriptionKey: 'seo.terms.description' },
+      seo: { titleKey: 'seo.policies.title', descriptionKey: 'seo.policies.description' },
     },
   },
   // Everything else goes to:

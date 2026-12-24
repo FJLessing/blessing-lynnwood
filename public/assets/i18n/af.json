@@ -20,9 +20,9 @@
       "title": "Privaatheidsbeleid | Blessing@Lynnwood",
       "description": "Hoe Blessing@Lynnwood die persoonlike inligting versamel, gebruik en beskerm wat jy deel wanneer jy navraag doen oor of akkommodasie by ons bespreek."
     },
-    "terms": {
-      "title": "Diensvoorwaardes | Blessing@Lynnwood",
-      "description": "Die besprekingsvoorwaardes, gasteverantwoordelikhede en eiendomsreëls wat geld vir verblyf by die Blessing@Lynnwood selfsorg-woonstel in Pretoria."
+    "policies": {
+      "title": "Beleid en Reëls | Blessing@Lynnwood",
+      "description": "Die reëls oor besprekings, kansellasies, aankoms, sekuriteit en parkering, asook die huisreëls, vir verblyf by die Blessing@Lynnwood selfsorg-woonstel in Pretoria."
     },
     "notFound": {
       "title": "Bladsy Nie Gevind Nie | Blessing@Lynnwood",
@@ -51,9 +51,9 @@
   "about": {
     "title": "Oor ons",
     "description": [
-      "Weggesteek in die stil, boombedekte strate van Lynnwood Gardens, is Blessing@Lynnwood die perfekte plek om te ontspan na 'n besige dag in Pretoria.",
+      "Weggesteek in die stil, boomryke strate van Lynnwood Gardens, is Blessing@Lynnwood die perfekte plek om te ontspan na 'n besige dag in Pretoria.",
       "Of jy hier is vir 'n skoolbyeenkoms, 'n aand by die teater, of 'n belangrike sakereis, sal jy alles vind wat jy nodig het vir 'n gemaklike verblyf.",
-      "Geniet jou eie ruimte met selfsorg-geriewe, uitstekende Wi-Fi, en veilige parkering. Dit is maklik, ontspanne, en voel net soos tuis."
+      "Geniet jou eie ruimte met selfsorg-geriewe, uitstekende Wi-Fi, en veilige parkering. Dit is gemaklik, ontspanne, en voel net soos tuis."
     ],
     "link": "Vind ons hier"
   },
@@ -83,26 +83,26 @@
     },
     "apartment": {
       "title": "Woonstel",
-      "description": "Geniet die privaatheid van jou eie multikamer-woonstel, perfek vir 'n onverstoorde ontspannende verblyf."
+      "description": "Geniet die privaatheid van jou eie multivertrek-woonstel, perfek vir 'n onverstoorde ontspannende verblyf."
     },
     "wifi": {
       "title": "WiFi",
-      "description": "Vinnige, gratis internet-toegang om jou verbind en gemaklik te hou."
+      "description": "Vinnige, gerieflike, gratis toegang tot die internet."
     },
     "barbeque": {
       "title": "Braai",
-      "description": "Maak die meeste van warm dae met jou toegewyde braai-area."
+      "description": "Geniet sonskyndae voluit by die toegewyde braaihoekie."
     },
     "parking": {
       "title": "Parkering",
-      "description": "Ons het veilige en beskermde parkering vir jou voertuig."
+      "description": "Parkering op die terrein is veilig en beskerm met sekuriteit."
     }
   },
   "booking": {
     "title": "Gereed om jou verblyf te bespreek?",
     "titleAccent": "Gereed",
     "titleRemainder": "om jou verblyf te bespreek?",
-    "subtitle": "Voel vry om ons beskikbaarheid hieronder te kontroleer en maklik te bespreek.",
+    "subtitle": "Gaan gerus beskikbaarheid hieronder na en bespreek die verblyf met gemak.",
     "legend": {
       "booked": "bespreek",
       "available": "beskikbaar"
@@ -140,7 +140,7 @@
       }
     },
     "loadFailed": "Lewendige beskikbaarheid kon nie gelaai word nie. Jy kan steeds 'n navraag stuur en ons sal die datums met jou bevestig.",
-    "bookNow": "Bespreek jou verblyf nou",
+    "bookNow": "Bespreek nou",
     "modal": {
       "title": "Versoek jou bespreking",
       "subtitle": "Stuur ons jou besonderhede en ons sal jou datums per e-pos bevestig.",
@@ -163,7 +163,7 @@
     }
   },
   "reviews": {
-    "title": "Ons vorige gaste het gesê..."
+    "title": "Ons gaste se terugvoer..."
   },
   "yourStay": {
     "title": "Oor jou verblyf",
@@ -247,7 +247,7 @@
   "footer": {
     "links": {
       "privacy": "Privaatheidsbeleid",
-      "terms": "Diensbepalings",
+      "policies": "Beleid en Reëls",
       "paia": "PAIA-handleiding"
     }
   },
@@ -284,51 +284,18 @@
     "copied": "Gekopieer!"
   },
   "privacyPolicy": {
-    "title": "Privaatheidsbeleid",
+    "title": "Privaatheids\u00ADbeleid",
     "lastUpdated": "Laas Bygewerk",
     "lastUpdatedDate": "24 Desember 2026",
     "languageNotice": "Hierdie beleid is tans slegs in Engels beskikbaar."
   },
-  "termsOfService": {
-    "title": "Diensbepalings",
+  "policiesAndRules": {
+    "title": "Beleid en Reëls",
     "lastUpdated": "Laas Bygewerk",
-    "lastUpdatedDate": "Desember 2026",
-    "acceptance": {
-      "title": "Aanvaarding van Bepalings",
-      "text": "Deur akkommodasie by Blessing@Lynnwood te bespreek, stem jy in om hierdie Diensbepalings na te kom en daaraan gebonde te wees. As jy nie met hierdie bepalings saamstem nie, moet jy asseblief nie ons dienste gebruik nie."
-    },
-    "bookingTerms": {
-      "title": "Besprekingsbepaling",
-      "text": "Die volgende bepalings geld vir alle besprekings:",
-      "confirmation": "Alle besprekings is onderhewig aan beskikbaarheid en bevestiging",
-      "payment": "Volledige betaling is nodig om jou bespreking te verseker",
-      "cancellation": "Kansellasiebeleid wissel volgens besprekingstipe en datum",
-      "noShow": "Nie-opdaag besprekings mag lei tot verbeurverklaring van betaling"
-    },
-    "guestResponsibilities": {
-      "title": "Gas Verantwoordelikhede",
-      "text": "As 'n gas is jy verantwoordelik vir:",
-      "respectProperty": "Behandel die eiendom en sy inhoud met respek",
-      "followRules": "Volg alle eiendomsreëls en plaaslike regulasies",
-      "liability": "Enige skade wat gedurende jou verblyf veroorsaak word",
-      "checkInOut": "Nakoming van inklok- en uitkloktye"
-    },
-    "propertyRules": {
-      "title": "Eiendomsreëls",
-      "text": "Die volgende reëls geld vir alle gaste:",
-      "noSmoking": "Rook word slegs in die braai-area toegelaat",
-      "noPets": "Troeteldiere word nie toegelaat nie",
-      "noParties": "Partytjies en geleenthede word nie toegelaat nie",
-      "quietHours": "Stil ure word afgedwing tussen 23:00 en 05:00",
-      "maxOccupancy": "Maksimum besettingsgrense moet gerespekteer word"
-    },
-    "limitation": {
-      "title": "Beperking van Aanspreeklikheid",
-      "text": "Blessing@Lynnwood se aanspreeklikheid is beperk tot die bedrag wat vir jou akkommodasie betaal is. Ons is nie verantwoordelik vir enige indirekte, toevallige of gevolgskade nie."
-    },
+    "lastUpdatedDate": "24 Desember 2026",
     "contact": {
       "title": "Kontakinligting",
-      "text": "Vir vrae oor hierdie bepalings, kontak ons asseblief:"
+      "text": "Vir vrae oor hierdie beleid en reëls, kontak ons asseblief:"
     }
   }
 }
