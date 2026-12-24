@@ -104,7 +104,7 @@ export class Availability implements OnInit {
     return days;
   });
 
-  private iCalUrl = 'https://blessing.fjlessing.co.za/ical/';
+  private iCalUrl = '/ical/';
   private http = inject(HttpClient);
   private destroyRef = inject(DestroyRef);
   private translate = inject(TranslateService);
@@ -165,6 +165,7 @@ export class Availability implements OnInit {
       this.bookedRanges.set(ranges);
     } catch {
       this.bookedRanges.set([]);
+      this.loadFailed.set(true);
     }
   }
 

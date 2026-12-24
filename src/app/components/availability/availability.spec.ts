@@ -482,7 +482,7 @@ describe('Availability', () => {
     it('should call HttpClient.get with the iCal URL', () => {
       fixture.detectChanges();
       expect(httpGet).toHaveBeenCalledWith(
-        'https://blessing.fjlessing.co.za/ical/',
+        '/ical/',
         jasmine.objectContaining({ responseType: 'text' }),
       );
     });
@@ -502,6 +502,13 @@ describe('Availability', () => {
       expect(component.loadFailed()).toBeTrue();
       expect(component.bookedRanges().length).toBe(0);
       expect(component.daysInMonth().length).toBeGreaterThan(0);
+    });
+
+    it('should report a failure when the feed returns a web page instead of iCal', () => {
+      httpGet.and.returnValue(of('<!doctype html><html><body>Not a calendar</body></html>'));
+      fixture.detectChanges();
+
+      expect(component.loadFailed()).toBeTrue();
     });
 
     it('should leave every day selectable when the feed fails', () => {

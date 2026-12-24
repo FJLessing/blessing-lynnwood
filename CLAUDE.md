@@ -112,7 +112,7 @@ Two fonts, Google Fonts in `index.html`: **Outfit** (primary), **Satisfy** (scri
 
 ## External integrations
 
-- **Availability calendar** (`components/availability`) fetches iCal from `https://blessing.fjlessing.co.za/ical/` = `public/ical/index.php` deployed. Proxies Booking.com export, caches to `booking_cache.ics` for 1 hour. Date-range select builds deep link to Booking.com property page. CORS on that script is restricted to `https://myblessing.co.za` and the staging mirror `https://blessing.fjlessing.co.za`
+- **Availability calendar** (`components/availability`) fetches iCal from the site's own `/ical/` = `public/ical/index.php`, so each host needs PHP with the curl extension. `ng serve` has no PHP, so the calendar shows its load error locally. Proxies Booking.com export, caches to `booking_cache.ics` for 1 hour. Date-range select builds deep link to Booking.com property page. CORS on that script is restricted to `https://myblessing.co.za` and the staging mirror `https://blessing.fjlessing.co.za`
 - **Contact form** POSTs JSON to `/submission/index.php`. Validates, sanitizes, sends via PHP `mail()` to `betsles@myblessing.co.za`. Only works on real host
 - **Google Maps embed** on Your Stay. Key from `environment.googleMapsApiKey`, passed through `DomSanitizer.bypassSecurityTrustResourceUrl`. Key committed in both environment files — public, referrer-restricted
 - **SEO** — see the dedicated section below
