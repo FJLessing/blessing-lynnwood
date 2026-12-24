@@ -47,3 +47,7 @@ Thumbs.db
 .env
 public/assets/env.json
 /src/environments/
+
+# Private, this repo is public
+/docs/legal-source/
+/DEPLOYMENT.md

@@ -51,7 +51,7 @@ public/              copied verbatim to build output
   ical/index.php     proxy + cache Booking.com iCal feed
   submission/index.php  contact-form mail handler
   .htaccess          SPA rewrite to index.html
-docs/legal-source/   Word sources for the PDFs and privacy page; received/ holds the untouched originals
+docs/legal-source/   Word sources for the PDFs and privacy page; received/ holds the untouched originals (gitignored, local only)
 figma-ref/           design reference screenshots
 ```
 
@@ -105,7 +105,7 @@ Two fonts, Google Fonts in `index.html`: **Outfit** (primary), **Satisfy** (scri
 
 ### Legal documents
 
-- Everything in `public/` is published, so keep Word files in `docs/legal-source/`, never `public/assets/docs/`
+- Everything in `public/` is published, so keep Word files in `docs/legal-source/`, never `public/assets/docs/`. That folder is gitignored because this repo is public, never commit it
 - PDFs keep fixed names (`house-rules-en.pdf`, `house-rules-af.pdf`, `paia-manual.pdf`) and are replaced in place. `.htaccess` makes browsers revalidate them
 - The privacy policy text lives in `pages/privacy-policy`, not the i18n files: it is English only, and i18n files load on every page. Keep it verbatim with `privacy-policy.docx` and update `privacyPolicy.lastUpdatedDate` in both languages
 - The guestroom house rules (`Huisreels gastekamer`) aren't published, the site only offers the apartment
@@ -153,6 +153,10 @@ it; it listens to `NavigationEnd` and `TranslateService.onLangChange`.
 
 ## Deploy
 
+**If `DEPLOYMENT.md` exists in the repo root, read it before any deploy or launch work.** It holds the
+production launch checklist and server notes. It is gitignored because this repo is public, so never
+commit it or copy its contents into tracked files.
+
 Production output `dist/blessing-lynnwood/browser`, uploaded to Apache shared hosting.
 `public/.htaccess` rewrites the six known routes to `index.html` for client routing and
 returns a genuine 404 (via `ErrorDocument 404 /index.html`, which preserves the status) for
@@ -167,23 +171,6 @@ instructions.
 (`media-server:/var/www/blessing.fjlessing.co.za/public`). Needs an SSH key trusted by that
 host, ideally via a `media-server` entry in `~/.ssh/config`. Run with `-SkipBuild` to redeploy
 an existing build, or `-RemoteHost`/`-RemotePath` to point elsewhere.
-
-### Production launch checklist (not live yet, delete once done)
-
-`myblessing.co.za` still 301s to the LekkeSlaap listing and there is no production deploy script.
-
-- [ ] **Calendar feed: switch to the site's own `/ical/`.** Agreed with FJ, do it as part of the
-  production deploy. Change `iCalUrl` in `components/availability/availability.ts` from
-  `https://blessing.fjlessing.co.za/ical/` to `/ical/`, and the URL asserted in
-  `availability.spec.ts`. Otherwise the live calendar depends on the staging server. The
-  production host needs the PHP curl extension, without it `/ical/` returns an empty 500, and
-  `ical/` must be writable by PHP for the cache. Update "External integrations" above after
-- [ ] Lawyer approval: Information Regulator's Woodmead address (PAIA manual), "Transfers outside
-  South Africa" wording (privacy policy), and whether the Occupational Health and Safety Act
-  stays in the PAIA manual
-- [ ] Signed PAIA manual saved over `public/assets/docs/paia-manual.pdf` (FJ)
-- [ ] Remove the LekkeSlaap redirect (FJ). Leave DNS alone, email runs on the same domain
-- [ ] Submit both forms on production and confirm `betsles@myblessing.co.za` receives them
 
 ## Gotchas
 
