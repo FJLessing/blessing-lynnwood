@@ -113,9 +113,10 @@ Two fonts, Google Fonts in `index.html`: **Outfit** (primary), **Satisfy** (scri
 
 ## External integrations
 
-- **Availability calendar** (`components/availability`) fetches iCal from the site's own `/ical/` = `public/ical/index.php`, so each host needs PHP with the curl extension. `ng serve` has no PHP, so the calendar shows its load error locally. Proxies Booking.com export, caches to `booking_cache.ics` for 1 hour. Date-range select builds deep link to Booking.com property page. CORS on that script is restricted to `https://myblessing.co.za` and the staging mirror `https://blessing.fjlessing.co.za`
-- **Contact form** POSTs JSON to `/submission/index.php`. Validates, sanitizes, sends via PHP `mail()` to `betsles@myblessing.co.za`. Only works on real host
+- **Availability calendar** (`components/availability`) fetches iCal from the site's own `/ical/` = `public/ical/index.php`, so each host needs PHP with the curl extension. `ng serve` has no PHP, so the calendar shows its load error locally. Proxies Booking.com export, caches in PHP's temp directory for 1 hour. The feed URL in that script is public on purpose. Date-range select builds deep link to Booking.com property page. CORS on that script is restricted to `https://myblessing.co.za` and the staging mirror `https://blessing.fjlessing.co.za`
+- **Contact form** POSTs JSON to `/submission/index.php`. Validates, then sends plain text via PHP `mail()` to `betsles@myblessing.co.za`, from `noreply@myblessing.co.za` with the visitor in `Reply-To`. Only works on real host. Limits: 5 an hour per IP, 40 an hour in total, plus a `referralCode` honeypot in both forms. Its byte limits are 3x the forms' `maxlength`, so change them together
 - **Google Maps embed** on Your Stay. Key from `environment.googleMapsApiKey`, passed through `DomSanitizer.bypassSecurityTrustResourceUrl`. Key committed in both environment files — public, referrer-restricted
+- **Content-Security-Policy** in `public/.htaccess`. Any new third-party script, font, embed or API must be added there or browsers block it. `ng serve` doesn't apply it, so check on staging. `inlineCritical` is off in `angular.json` because it emits an inline `onload` the policy blocks
 - **SEO** — see the dedicated section below
 
 ## SEO

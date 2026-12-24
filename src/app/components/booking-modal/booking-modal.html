@@ -111,6 +111,7 @@
             type="text"
             id="booking-name"
             name="name"
+            maxlength="120"
             [value]="formData().name"
             (input)="updateField('name', $any($event.target).value)"
             class="w-full rounded-lg booking-modal-input px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
@@ -127,6 +128,7 @@
             type="email"
             id="booking-email"
             name="email"
+            maxlength="254"
             [value]="formData().email"
             (input)="updateField('email', $any($event.target).value)"
             class="w-full rounded-lg booking-modal-input px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
@@ -143,6 +145,7 @@
             type="tel"
             id="booking-phone"
             name="phone"
+            maxlength="40"
             [value]="formData().phone"
             (input)="updateField('phone', $any($event.target).value)"
             class="w-full rounded-lg booking-modal-input px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
@@ -157,6 +160,7 @@
           <textarea
             id="booking-message"
             name="message"
+            maxlength="5000"
             rows="4"
             [value]="formData().message"
             (input)="updateField('message', $any($event.target).value)"
@@ -182,6 +186,18 @@
             </a>
           </label>
         </div>
+
+        <!-- Honeypot -->
+        <input
+          type="text"
+          name="referralCode"
+          class="sr-only"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          [value]="referralCode()"
+          (input)="referralCode.set($any($event.target).value)"
+        />
 
         <div class="pt-2">
           <button

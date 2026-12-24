@@ -252,7 +252,7 @@ export class Home {
     {
       nameKey: 'nearby.locations.atterbury',
       image: 'assets/images/card/atterbury.webp',
-      link: 'https://www.google.com/viewer/place?mid=/g/1hhh5cnhy&sa=X&ved=2ahUKEwjT9fOZ6e2SAxXC0AIHHWmsC8EQqdYPegYIAQgIEAI',
+      link: 'https://www.google.com/maps/search/?api=1&query=Atterbury+Theatre+Pretoria',
     },
     {
       nameKey: 'nearby.locations.lynnwoodBridge',
@@ -262,7 +262,7 @@ export class Home {
     {
       nameKey: 'nearby.locations.botanicalGardens',
       image: 'assets/images/card/pnbg.webp',
-      link: 'https://www.google.com/viewer/place?mid=/m/04ljb3l&sa=X&ved=2ahUKEwjT9fOZ6e2SAxXC0AIHHWmsC8EQqdYPegYIAQgIEA0',
+      link: 'https://www.google.com/maps/search/?api=1&query=Pretoria+National+Botanical+Garden',
     },
     {
       nameKey: 'nearby.locations.csir',

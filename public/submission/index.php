@@ -1,74 +1,121 @@
 <?php
+// The site posts same-origin, so there are deliberately no CORS headers.
+ini_set('display_errors', '0');
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST');
-header('Access-Control-Allow-Headers: Content-Type');
+header('Cache-Control: no-store');
 
-// Handle preflight OPTIONS request
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
+const MAX_BODY_BYTES = 32768;
+// Bytes: the forms' maxlength x3, the UTF-8 worst case per character
+const MAX_FIELD_BYTES = ['name' => 360, 'email' => 254, 'phone' => 120, 'message' => 15000];
+
+const RATE_WINDOW_SECONDS = 3600;
+const RATE_LIMIT_PER_IP = 5;
+const RATE_LIMIT_TOTAL = 40;
+
+function respond(int $status, array $body): void
+{
+    http_response_code($status);
+    echo json_encode($body);
     exit();
+}
+
+/** Records the attempt. Fails open, so a broken temp directory never blocks a real enquiry. */
+function withinRateLimit(string $ip): bool
+{
+    $handle = @fopen(sys_get_temp_dir() . '/blessing_submissions_' . md5(__DIR__) . '.json', 'c+');
+    if (!$handle || !flock($handle, LOCK_EX)) {
+        return true;
+    }
+
+    // An IPv6 visitor controls a whole /64, so count that as one address
+    $packed = (string) @inet_pton($ip);
+    $key = hash('sha256', __DIR__ . (strlen($packed) === 16 ? substr($packed, 0, 8) : $packed));
+
+    $entries = json_decode((string) stream_get_contents($handle), true);
+    $cutoff = time() - RATE_WINDOW_SECONDS;
+    $entries = array_values(array_filter(is_array($entries) ? $entries : [], function ($entry) use ($cutoff) {
+        return isset($entry['key'], $entry['time']) && $entry['time'] > $cutoff;
+    }));
+
+    $fromIp = count(array_keys(array_column($entries, 'key'), $key, true));
+    $allowed = $fromIp < RATE_LIMIT_PER_IP && count($entries) < RATE_LIMIT_TOTAL;
+    if ($allowed) {
+        $entries[] = ['key' => $key, 'time' => time()];
+    }
+
+    rewind($handle);
+    ftruncate($handle, 0);
+    fwrite($handle, json_encode($entries));
+    fclose($handle);
+
+    return $allowed;
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['error' => 'Method not allowed']);
-    exit();
+    header('Allow: POST');
+    respond(405, ['error' => 'Method not allowed']);
 }
 
-// Get the POST data
-$json = file_get_contents('php://input');
+// Requiring JSON forces a CORS preflight, which stops other sites posting here from a browser
+if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) {
+    respond(415, ['error' => 'Expected application/json']);
+}
+
+$json = (string) file_get_contents('php://input', false, null, 0, MAX_BODY_BYTES + 1);
+if (strlen($json) > MAX_BODY_BYTES) {
+    respond(413, ['error' => 'Request too large']);
+}
+
 $data = json_decode($json, true);
-
-if (!$data) {
-    http_response_code(400);
-    echo json_encode(['error' => 'Invalid JSON data']);
-    exit();
+if (!is_array($data)) {
+    respond(400, ['error' => 'Invalid JSON data']);
 }
 
-// Validate required fields
-$required_fields = ['name', 'email', 'message'];
-$missing_fields = [];
-
-foreach ($required_fields as $field) {
-    if (empty($data[$field]) || trim($data[$field]) === '') {
-        $missing_fields[] = $field;
-    }
-}
-
-if (!empty($missing_fields)) {
-    http_response_code(400);
-    echo json_encode(['error' => 'Missing required fields: ' . implode(', ', $missing_fields)]);
-    exit();
-}
-
-// Validate email format
-if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-    http_response_code(400);
-    echo json_encode(['error' => 'Invalid email format']);
-    exit();
-}
-
-// Sanitize input data
-$name = htmlspecialchars(strip_tags(trim($data['name'])));
-$email = htmlspecialchars(strip_tags(trim($data['email'])));
-$phone = htmlspecialchars(strip_tags(trim($data['phone'] ?? '')));
-$message = htmlspecialchars(strip_tags(trim($data['message'])));
-
-// Booking enquiries (from the availability calendar) carry a type and a date range.
-// Contact-form submissions omit them and behave exactly as before.
-// Coerce to string first — a JSON array or object here would make trim() throw
 $asString = function ($value) {
     return is_string($value) ? trim($value) : '';
 };
+$asLine = function ($value) use ($asString) {
+    return trim(preg_replace('/[\x00-\x1F\x7F]+/', ' ', $asString($value)));
+};
 
+// Honeypot: hidden in the forms, so only a bot fills it in
+if ($asString($data['referralCode'] ?? '') !== '') {
+    respond(400, ['error' => 'Submission rejected']);
+}
+
+$name = $asLine($data['name'] ?? '');
+$email = $asLine($data['email'] ?? '');
+$phone = $asLine($data['phone'] ?? '');
+$message = str_replace(["\r\n", "\r"], "\n", $asString($data['message'] ?? ''));
+$message = trim(preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '', $message));
+
+$fields = ['name' => $name, 'email' => $email, 'phone' => $phone, 'message' => $message];
+
+$missing = array_filter(['name', 'email', 'message'], function ($field) use ($fields) {
+    return $fields[$field] === '';
+});
+if ($missing) {
+    respond(400, ['error' => 'Missing required fields: ' . implode(', ', $missing)]);
+}
+
+foreach (MAX_FIELD_BYTES as $field => $limit) {
+    if (strlen($fields[$field]) > $limit) {
+        respond(400, ['error' => 'Field too long: ' . $field]);
+    }
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    respond(400, ['error' => 'Invalid email format']);
+}
+
+// Booking enquiries (from the availability calendar) carry a type and a date range
 $isBooking = $asString($data['type'] ?? '') === 'booking';
 $checkIn = $asString($data['checkIn'] ?? '');
 $checkOut = $asString($data['checkOut'] ?? '');
 
 // Dates land in the email body, so accept nothing but a plain ISO calendar date
 $isIsoDate = function ($value) {
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $value)) {
         return false;
     }
     list($year, $month, $day) = array_map('intval', explode('-', $value));
@@ -77,37 +124,37 @@ $isIsoDate = function ($value) {
 
 foreach (['checkIn' => $checkIn, 'checkOut' => $checkOut] as $field => $value) {
     if ($value !== '' && !$isIsoDate($value)) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Invalid date format for ' . $field . ', expected YYYY-MM-DD']);
-        exit();
+        respond(400, ['error' => 'Invalid date format for ' . $field . ', expected YYYY-MM-DD']);
     }
 }
 
 $nights = null;
 if ($checkIn !== '' && $checkOut !== '') {
-    $nights = (int) round(
-        (strtotime($checkOut) - strtotime($checkIn)) / 86400
-    );
+    $nights = (int) round((strtotime($checkOut) - strtotime($checkIn)) / 86400);
     if ($nights <= 0) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Check-out must be after check-in']);
-        exit();
+        respond(400, ['error' => 'Check-out must be after check-in']);
     }
 }
 
-// Email configuration
+if (!withinRateLimit($_SERVER['REMOTE_ADDR'] ?? '')) {
+    header('Retry-After: ' . RATE_WINDOW_SECONDS);
+    respond(429, ['error' => 'Too many submissions, please try again later']);
+}
+
 $to = 'betsles@myblessing.co.za';
+// Must stay on our own domain: sending as the visitor's address fails SPF and DMARC
+$from = 'noreply@myblessing.co.za';
+
 $subject = $isBooking
     ? 'New Booking Enquiry from Blessing Lynnwood'
     : 'New Contact Form Submission from Blessing Lynnwood';
 
-// Create email body
 $emailBody = $isBooking
     ? "You have received a new booking enquiry:\n\n"
     : "You have received a new contact form submission:\n\n";
 $emailBody .= "Name: " . $name . "\n";
 $emailBody .= "Email: " . $email . "\n";
-$emailBody .= "Phone: " . ($phone ? $phone : 'Not provided') . "\n";
+$emailBody .= "Phone: " . ($phone !== '' ? $phone : 'Not provided') . "\n";
 
 if ($checkIn !== '' || $checkOut !== '') {
     $emailBody .= "Check-in: " . ($checkIn !== '' ? $checkIn : 'Not specified') . "\n";
@@ -121,27 +168,18 @@ if ($checkIn !== '' || $checkOut !== '') {
 
 $emailBody .= "Message:\n" . $message . "\n";
 
-// Strip line breaks before interpolating into headers, otherwise a CRLF in the
-// name or email lets a submitter append arbitrary headers
-$headerName = str_replace(["\r", "\n"], ' ', $name);
-$headerEmail = str_replace(["\r", "\n"], '', $email);
-
-// Email headers
 $headers = [
-    'From: ' . $headerName . ' <' . $headerEmail . '>',
-    'Reply-To: ' . $headerEmail,
-    'X-Mailer: PHP/' . phpversion(),
-    'Content-Type: text/plain; charset=UTF-8'
+    'From: Blessing Lynnwood Website <' . $from . '>',
+    'Reply-To: ' . $email,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: 8bit',
 ];
 
-// Send email using PHP's mail() function
-$mailSent = mail($to, $subject, $emailBody, implode("\r\n", $headers));
+// Mail servers may reject lines over 998 bytes, hence the wrap
+$mailSent = mail($to, $subject, wordwrap($emailBody, 900), implode("\r\n", $headers), '-f' . $from);
 
-if ($mailSent) {
-    http_response_code(200);
-    echo json_encode(['success' => true, 'message' => 'Email sent successfully']);
-} else {
-    http_response_code(500);
-    echo json_encode(['error' => 'Failed to send email']);
+if (!$mailSent) {
+    respond(500, ['error' => 'Failed to send email']);
 }
-?>
+respond(200, ['success' => true, 'message' => 'Email sent successfully']);

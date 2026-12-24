@@ -94,7 +94,7 @@
             <label for="name" class="block text-subheading-2 text-primary-60 mb-2">
               {{ 'contactForm.name' | translate }} *
             </label>
-            <input type="text" id="name" name="name" [value]="formData().name"
+            <input type="text" id="name" name="name" maxlength="120" [value]="formData().name"
               (input)="updateField('name', $any($event.target).value)"
               class="w-full rounded-lg contact-form-input px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
               placeholder="{{ 'contactPage.form.namePlaceholder' | translate }}" required />
@@ -105,7 +105,7 @@
             <label for="email" class="block text-subheading-2 text-primary-60 mb-2">
               {{ 'contactForm.email' | translate }} *
             </label>
-            <input type="email" id="email" name="email" [value]="formData().email"
+            <input type="email" id="email" name="email" maxlength="254" [value]="formData().email"
               (input)="updateField('email', $any($event.target).value)"
               class="w-full rounded-lg contact-form-input px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
               placeholder="{{ 'contactPage.form.emailPlaceholder' | translate }}" required />
@@ -116,7 +116,7 @@
             <label for="phone" class="block text-subheading-2 text-primary-60 mb-2">
               {{ 'contactForm.cellphone' | translate }}
             </label>
-            <input type="tel" id="phone" name="phone" [value]="formData().phone"
+            <input type="tel" id="phone" name="phone" maxlength="40" [value]="formData().phone"
               (input)="updateField('phone', $any($event.target).value)"
               class="w-full rounded-lg contact-form-input px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
               placeholder="{{ 'contactPage.form.phonePlaceholder' | translate }}" />
@@ -127,23 +127,28 @@
             <label for="message" class="block text-subheading-2 text-primary-60 mb-2">
               {{ 'contactForm.message' | translate }} *
             </label>
-            <textarea id="message" name="message" rows="6" [value]="formData().message"
+            <textarea id="message" name="message" rows="6" maxlength="5000" [value]="formData().message"
               (input)="updateField('message', $any($event.target).value)"
               class="w-full rounded-lg contact-form-textarea px-4 py-3 text-body-1 text-primary-60 placeholder:text-sage-40 focus:outline-none"
               placeholder="{{ 'contactPage.form.messagePlaceholder' | translate }}" required></textarea>
           </div>
 
           <div class="flex items-center gap-3">
-            <input id="acceptTerms" #terms type="checkbox" class="contact-terms-checkbox mt-1" required />
+            <input id="acceptTerms" type="checkbox" class="contact-terms-checkbox mt-1" [checked]="acceptedTerms()"
+              (change)="acceptedTerms.set($any($event.target).checked)" required />
             <label for="acceptTerms" class="text-body-2 text-primary-60">
               {{ 'contactPage.acceptText' | translate }}
               <a routerLink="/policies-and-rules" class="underline ml-1">{{ 'footer.links.policies' | translate }}</a>
             </label>
           </div>
 
+          <!-- Honeypot -->
+          <input type="text" name="referralCode" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true"
+            [value]="referralCode()" (input)="referralCode.set($any($event.target).value)" />
+
           <!-- Submit Button -->
           <div class="pt-4">
-            <button type="submit" [disabled]="isSubmitting() || !terms.checked"
+            <button type="submit" [disabled]="isSubmitting() || !acceptedTerms()"
               class="contact-submit-btn rounded-4xl transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed">
               @if (isSubmitting()) {
               <span>{{ 'contactPage.sending' | translate }}</span>
@@ -161,7 +166,7 @@
           }
 
           @if (submitStatus() === 'error') {
-          <div class="rounded-lg bg-yellow-green-30 p-4 text-body-1 text-primary-60">
+          <div class="rounded-lg bg-yellow-green-30 p-4 text-body-1 text-primary-60" role="alert">
             <strong>{{ 'contactPage.errorTitle' | translate }}</strong> {{ errorMessage() }}
           </div>
           }

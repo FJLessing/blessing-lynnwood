@@ -49,6 +49,9 @@ export class BookingModal {
     message: '',
   });
 
+  /** Honeypot, hidden from people. The mail handler rejects anything that fills it in. */
+  readonly referralCode = signal('');
+
   readonly acceptedTerms = signal(false);
   readonly isSubmitting = signal(false);
   readonly submitStatus = signal<'idle' | 'success' | 'error'>('idle');
@@ -80,6 +83,10 @@ export class BookingModal {
   }
 
   onSubmit() {
+    if (this.isSubmitting()) {
+      return;
+    }
+
     const data = this.formData();
 
     if (!data.name.trim() || !data.email.trim() || !data.message.trim()) {
@@ -106,6 +113,7 @@ export class BookingModal {
         checkIn: checkIn ? toIsoDate(checkIn) : '',
         checkOut: checkOut ? toIsoDate(checkOut) : '',
         ...data,
+        referralCode: this.referralCode(),
       })
       .subscribe({
         next: () => {

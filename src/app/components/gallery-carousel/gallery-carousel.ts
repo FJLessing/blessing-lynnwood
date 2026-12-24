@@ -8,6 +8,7 @@ import {
   signal,
   ViewChild,
   AfterViewInit,
+  OnDestroy,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { register } from 'swiper/element/bundle';
@@ -30,7 +31,7 @@ export interface CarouselSlide {
   styleUrl: './gallery-carousel.css',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class GalleryCarousel implements AfterViewInit {
+export class GalleryCarousel implements AfterViewInit, OnDestroy {
   @ViewChild('swiperEl') swiperEl!: ElementRef;
 
   readonly slides = input.required<CarouselSlide[]>();
@@ -80,6 +81,11 @@ export class GalleryCarousel implements AfterViewInit {
     Object.assign(el, swiperParams);
     el.initialize();
     this.swiperInstance = el.swiper;
+  }
+
+  /** Stops a running reflow. swiper-container destroys the Swiper itself when it leaves the DOM. */
+  ngOnDestroy() {
+    this.swiperInstance = null;
   }
 
   focusSlide(index: number) {
