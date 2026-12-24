@@ -87,7 +87,7 @@ export class PrivacyPolicy {
       'Legal obligation (Immigration Act 13 of 2002)',
     ],
     [
-      'Keeping guests and the property safe, and dealing with incidents, damage or disputes',
+      'Keeping guests, the property and our staff safe, and dealing with incidents, damage or disputes',
       'Our legitimate interest and yours; establishing or defending legal claims',
     ],
     ['Managing suppliers and service providers', 'Contract'],
