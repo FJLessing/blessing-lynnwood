@@ -186,4 +186,6 @@ an existing build, or `-RemoteHost`/`-RemotePath` to point elsewhere.
   recipient, the `LodgingBusiness` JSON-LD in `src/index.html`, and the PAIA manual. Keep all six
   in sync if it changes. The privacy page names ID (Div) Lessing as Information Officer.
   The contact page also lists a valid second number, 083 324 3172
+- `package.json` overrides `vite` to `^7.3.8`, because `@angular/build` 20.3.43 pins 7.3.7, which has a
+  critical advisory. Remove the override once Angular ships 7.3.8 or newer, or when upgrading Angular
 - Some commit messages Afrikaans. Either language fine
