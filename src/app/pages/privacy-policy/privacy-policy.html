@@ -1,86 +1,233 @@
 <main class="w-full min-h-screen bg-page-light py-20 px-6 md:px-20 lg:px-40 text-primary-60">
   <div class="max-w-4xl mx-auto">
-    <h1 class="text-heading-1 text-primary-60 mb-12 font-medium">
+    <h1 class="text-heading-1 text-primary-60 mb-6 font-medium">
       {{ 'privacyPolicy.title' | translate }}
     </h1>
+    <p class="text-body-1 leading-relaxed mb-12">
+      {{ 'privacyPolicy.lastUpdated' | translate }}: {{ 'privacyPolicy.lastUpdatedDate' | translate }}
+    </p>
 
-    <div class="prose prose-lg max-w-none text-primary-60">
-      <section class="mb-8">
-        <h2 class="text-heading-3 text-neutral-dark mb-4">
-          {{ 'privacyPolicy.lastUpdated' | translate }}
-        </h2>
-        <p class="text-body-1 leading-relaxed">{{ 'privacyPolicy.lastUpdatedDate' | translate }}</p>
-      </section>
+    @if (showLanguageNotice()) {
+    <p class="text-body-1 leading-relaxed mb-12 rounded-lg bg-gold-20 p-4" data-testid="language-notice">
+      {{ 'privacyPolicy.languageNotice' | translate }}
+    </p>
+    }
 
-      <section class="mb-8">
-        <h2 class="text-heading-3 text-neutral-dark mb-4">
-          {{ 'privacyPolicy.introduction.title' | translate }}
-        </h2>
-        <p class="text-body-1 leading-relaxed mb-4">
-          {{ 'privacyPolicy.introduction.text' | translate }}
+    <!-- Not text-body-1: its line-height of 1 overrides leading-relaxed. -->
+    <article lang="en" class="text-base font-light leading-relaxed space-y-12">
+      <section class="space-y-4">
+        <h2 class="text-heading-3 leading-tight! text-neutral-dark">1. Who we are and what this policy covers</h2>
+        <p>
+          Aan-Tuis-Toe-Koms (Pty) Ltd (registration no. 2002/020564/07) trading as Blessing&#64;Lynnwood ("we", "us",
+          "our"), is the responsible party for the personal information described in this policy, as defined in the
+          Protection of Personal Information Act 4 of 2013 (POPIA). We run a luxury self-catering guesthouse in
+          Lynnwood, Pretoria, with two units: a flat and a luxury guestroom.
+        </p>
+        <p>
+          This policy explains what personal information we collect, why we need it, who we share it with, how we
+          protect it and what rights you have. It applies to guests and prospective guests (whether you book directly or
+          through Booking.com, Lekkeslaap, Airbnb or Google), suppliers and service providers, and visitors to our
+          website.
+        </p>
+        <dl class="grid grid-cols-1 gap-x-6 sm:grid-cols-[1fr_2fr] sm:gap-y-3">
+          <dt class="font-medium">Responsible party</dt>
+          <dd class="mb-3 sm:mb-0">
+            Aan-Tuis-Toe-Koms (Pty) Ltd t/a Blessing&#64;Lynnwood, registration number 2002/020564/07
+          </dd>
+          <dt class="font-medium">Information Officer</dt>
+          <dd class="mb-3 sm:mb-0">ID (Div) Lessing</dd>
+          <dt class="font-medium">Physical address</dt>
+          <dd class="mb-3 sm:mb-0">358 Elizabeth Grove South, Lynnwood, Pretoria, 0081</dd>
+          <dt class="font-medium">Postal address</dt>
+          <dd class="mb-3 sm:mb-0">PO Box 35951, Menlo Park, 0102</dd>
+          <dt class="font-medium">Telephone</dt>
+          <dd class="mb-3 sm:mb-0"><a [href]="telHref" class="underline">{{ phone }}</a></dd>
+          <dt class="font-medium">Email</dt>
+          <dd class="mb-3 sm:mb-0"><a [href]="'mailto:' + email" class="underline">{{ email }}</a></dd>
+          <dt class="font-medium">Website</dt>
+          <dd>www.myblessing.co.za</dd>
+        </dl>
+        <p>
+          Our <a href="assets/docs/paia-manual.pdf" target="_blank" rel="noopener noreferrer" class="underline">PAIA
+            manual</a>, available on our website and on request, explains how to request access to records we hold.
         </p>
       </section>
 
-      <section class="mb-8">
-        <h2 class="text-heading-3 text-neutral-dark mb-4">
-          {{ 'privacyPolicy.informationWeCollect.title' | translate }}
-        </h2>
-        <p class="text-body-1 leading-relaxed mb-4">
-          {{ 'privacyPolicy.informationWeCollect.text' | translate }}
+      <section class="space-y-4">
+        <h2 class="text-heading-3 leading-tight! text-neutral-dark">2. Personal information we collect</h2>
+        <p>We collect only the information we need to take your booking, host you safely and meet our legal duties.</p>
+        <app-legal-table [headings]="collectedHeadings" [rows]="collected" />
+        <p>
+          Where you pay by card through a booking platform or payment provider, your card details are processed by that
+          platform or provider.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-heading-3 leading-tight! text-neutral-dark">3. How we collect it</h2>
+        <p>Most information comes from you, either directly or through the platform you used to book.</p>
+        <app-legal-table [headings]="channelHeadings" [rows]="channels" />
+        <p>
+          If you book on behalf of other people, such as family members or colleagues, please make sure they know you
+          are sharing their details with us and point them to this policy.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-heading-3 leading-tight! text-neutral-dark">4. Why we use it and our legal grounds</h2>
+        <p>
+          We use your information only for the purposes below, each based on a ground permitted by section 11 of POPIA.
+        </p>
+        <app-legal-table [headings]="purposeHeadings" [rows]="purposes" />
+        <p>
+          We will not use your information for a purpose that is incompatible with the reason we collected it without
+          telling you and, where required, asking for your consent.
+        </p>
+        <p>
+          <strong class="font-medium">Direct marketing.</strong> We send electronic marketing (email, SMS or WhatsApp)
+          only if you have given consent, or if you have stayed with us and we are telling you about our own
+          accommodation. You can opt out at any time, free of charge, by replying "STOP", using the unsubscribe link or
+          contacting us, and every message reminds you how. We record consent given by telephone and will share that
+          record with you on request. We do not sell or rent your information to anyone.
+        </p>
+        <p>
+          <strong class="font-medium">Your right to object.</strong> Where we rely on legitimate interest, you may
+          object to the processing at any time (see section 8).
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-heading-3 leading-tight! text-neutral-dark">5. Who we share it with</h2>
+        <p>We share personal information only where needed for the purposes in section 4, and never sell it.</p>
+        <app-legal-table [headings]="recipientHeadings" [rows]="recipients" />
+        <p>
+          Service providers that process information on our behalf are operators under POPIA. We require them, by written
+          agreement or their binding terms, to keep your information confidential and secure and to use it only on our
+          instructions (sections 20 and 21 of POPIA).
+        </p>
+        <p>
+          <strong class="font-medium">Transfers outside South Africa.</strong> We do not plan to transfer your personal
+          information outside South Africa ourselves. Booking platforms and Google are separate responsible parties and
+          may store information in other countries under their own privacy policies.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-heading-3 leading-tight! text-neutral-dark">6. How we protect and keep it</h2>
+        <p>
+          We take reasonable technical and organisational measures to prevent loss, damage, unauthorised destruction of,
+          or unlawful access to, your information (section 19 of POPIA):
         </p>
         <ul class="list-disc pl-6 space-y-2">
-          <li class="text-body-1">
-            {{ 'privacyPolicy.informationWeCollect.personalInfo' | translate }}
+          <li>
+            paper records such as registration forms are kept in lockable storage, and access to the premises is
+            controlled;
           </li>
-          <li class="text-body-1">
-            {{ 'privacyPolicy.informationWeCollect.contactInfo' | translate }}
+          <li>
+            electronic records are password-protected, devices and software are kept up to date, and we use reputable
+            cloud and email services;
           </li>
-          <li class="text-body-1">
-            {{ 'privacyPolicy.informationWeCollect.bookingInfo' | translate }}
-          </li>
-          <li class="text-body-1">
-            {{ 'privacyPolicy.informationWeCollect.preferences' | translate }}
-          </li>
+          <li>only people who need the information to do their work can access it;</li>
+          <li>operators must protect the information under written agreements or their binding terms.</li>
         </ul>
+        <p>
+          <strong class="font-medium">If something goes wrong.</strong> If we have reasonable grounds to believe your
+          information has been accessed or acquired by an unauthorised person, we will notify the Information Regulator
+          and you as soon as reasonably possible (section 22 of POPIA). We will tell you what happened, the possible
+          consequences, what we are doing about it and what you can do to protect yourself.
+        </p>
+        <p>
+          <strong class="font-medium">How long we keep it.</strong> We keep information only as long as we need it or
+          the law requires (section 14 of POPIA), then securely destroy, delete or de-identify it.
+        </p>
+        <app-legal-table [headings]="retentionHeadings" [rows]="retention" />
+        <p>
+          We may keep information longer where needed for a legal claim, where the law requires it, or where you agree.
+        </p>
       </section>
 
-      <section class="mb-8">
-        <h2 class="text-heading-3 text-neutral-dark mb-4">
-          {{ 'privacyPolicy.howWeUseInfo.title' | translate }}
-        </h2>
-        <p class="text-body-1 leading-relaxed mb-4">
-          {{ 'privacyPolicy.howWeUseInfo.text' | translate }}
+      <section class="space-y-4">
+        <h2 class="text-heading-3 leading-tight! text-neutral-dark">7. Special cases</h2>
+        <p>
+          <strong class="font-medium">Special personal information.</strong> Details about your health, allergies,
+          disability or religious beliefs are special personal information under POPIA. We process them only when you
+          volunteer them so we can meet your request, with your consent (section 27(1)(a)), and share them only with
+          those who need them to help you.
         </p>
+        <p>
+          <strong class="font-medium">Children.</strong> We do not knowingly collect information directly from children
+          under 18. We record the names and ages of children staying with us only as provided by the parent, guardian or
+          adult making the booking, who consents on their behalf (section 35(1)(a)).
+        </p>
+        <p>
+          <strong class="font-medium">CCTV.</strong> One camera monitors the entrance gate. There are no cameras inside
+          the flat or guestroom. A sign shows where the camera operates. Footage is used for security and to investigate
+          incidents, and is kept as set out in section 6.
+        </p>
+        <p>
+          <strong class="font-medium">Wi-Fi.</strong> We provide guest Wi-Fi for convenience. We do not monitor the
+          content of your internet use.
+        </p>
+        <p>
+          <strong class="font-medium">Our website.</strong> Our website may use cookies and similar tools to work
+          properly and to understand how visitors use it. You can block or delete cookies in your browser settings,
+          though some features may not work. The booking platforms and Google use their own cookies, covered by their
+          privacy policies.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-heading-3 leading-tight! text-neutral-dark">8. Your rights and how to contact us</h2>
+        <p>Under POPIA you have the right to:</p>
         <ul class="list-disc pl-6 space-y-2">
-          <li class="text-body-1">
-            {{ 'privacyPolicy.howWeUseInfo.processBookings' | translate }}
+          <li>know that your information is being collected and why;</li>
+          <li>ask whether we hold information about you and request a copy of it (section 23);</li>
+          <li>
+            ask us to correct, update or delete information that is inaccurate, out of date, excessive or unlawfully
+            obtained (section 24);
           </li>
-          <li class="text-body-1">{{ 'privacyPolicy.howWeUseInfo.communicate' | translate }}</li>
-          <li class="text-body-1">
-            {{ 'privacyPolicy.howWeUseInfo.improveServices' | translate }}
-          </li>
-          <li class="text-body-1">{{ 'privacyPolicy.howWeUseInfo.legal' | translate }}</li>
+          <li>object to processing based on legitimate interest (section 11(3));</li>
+          <li>refuse or withdraw consent to direct marketing at any time (section 69);</li>
+          <li>complain to the Information Regulator and, where appropriate, go to court (sections 74 and 99).</li>
         </ul>
-      </section>
-
-      <section class="mb-8">
-        <h2 class="text-heading-3 text-neutral-dark mb-4">
-          {{ 'privacyPolicy.dataSharing.title' | translate }}
-        </h2>
-        <p class="text-body-1 leading-relaxed">
-          {{ 'privacyPolicy.dataSharing.text' | translate }}
+        <p>
+          <strong class="font-medium">How to exercise your rights.</strong> Contact our Information Officer at
+          <a [href]="'mailto:' + email" class="underline">{{ email }}</a>, on
+          <a [href]="telHref" class="underline">{{ phone }}</a> (call or WhatsApp), by post or in person. You may use the
+          Regulator's Form 1 (objection) or Form 2 (correction or deletion), but any written or recorded request is
+          fine. We will verify your identity before acting and respond within 30 days. Objections, corrections and
+          deletion requests are free. Requests for copies of records are handled under our
+          <a href="assets/docs/paia-manual.pdf" target="_blank" rel="noopener noreferrer" class="underline">PAIA
+            manual</a>, and reproduction fees may apply.
+        </p>
+        <p>
+          <strong class="font-medium">Complaints.</strong> Please contact us first so we can try to resolve your
+          concern. You may also complain to the Information Regulator:
+        </p>
+        <h3 class="text-subheading-2">Information Regulator (South Africa)</h3>
+        <dl class="grid grid-cols-1 gap-x-6 sm:grid-cols-[1fr_2fr] sm:gap-y-3">
+          <dt class="font-medium">Physical address</dt>
+          <dd class="mb-3 sm:mb-0">
+            Woodmead North Office Park, 54 Maxwell Drive, Woodmead, Johannesburg, 2191
+          </dd>
+          <dt class="font-medium">Telephone</dt>
+          <dd class="mb-3 sm:mb-0">010 023 5200 (toll-free 0800 017 160)</dd>
+          <dt class="font-medium">Email</dt>
+          <dd class="mb-3 sm:mb-0">
+            <a href="mailto:enquiries@inforegulator.org.za" class="underline">enquiries&#64;inforegulator.org.za</a>
+          </dd>
+          <dt class="font-medium">Website</dt>
+          <dd>
+            <a href="https://inforegulator.org.za" target="_blank" rel="noopener noreferrer"
+              class="underline">inforegulator.org.za</a>
+          </dd>
+        </dl>
+        <p>
+          <strong class="font-medium">Changes to this policy.</strong> We review this policy at least once a year and
+          when our practices or the law change. The latest version is always on our website, with the date it was last
+          updated.
         </p>
       </section>
-
-      <section class="mb-8">
-        <h2 class="text-heading-3 text-neutral-dark mb-4">
-          {{ 'privacyPolicy.contact.title' | translate }}
-        </h2>
-        <p class="text-body-1 leading-relaxed mb-4">
-          {{ 'privacyPolicy.contact.text' | translate }}
-        </p>
-        <app-protected-contact></app-protected-contact>
-      </section>
-    </div>
+    </article>
   </div>
 </main>

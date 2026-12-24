@@ -17,8 +17,8 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class ProtectedContact {
   name = input('Bets Lessing');
-  emailParts = input<[string, string]>(['bets', 'myblessing.co.za']);
-  phoneParts = input<string[]>(['+27', '83', '233', '6448']);
+  emailParts = input<[string, string]>(['betsles', 'myblessing.co.za']);
+  phoneParts = input<string[]>(['+27', '83', '881', '1734']);
 
   readonly revealedEmail = signal(false);
   readonly revealedPhone = signal(false);

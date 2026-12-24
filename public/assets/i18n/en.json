@@ -75,11 +75,11 @@
     "titleTrail": "include...",
     "kitchenette": {
       "title": "Kitchenette",
-      "description": "A a fully equipped kitchenette where you can prepare your meals."
+      "description": "A fully equipped kitchenette where you can prepare your meals."
     },
     "entertainment": {
       "title": "Entertainment",
-      "description": "Diigital streaming of the most popular channels for your your enjoyment."
+      "description": "Digital streaming of the most popular channels for your enjoyment."
     },
     "apartment": {
       "title": "Apartment",
@@ -177,7 +177,7 @@
       "downloadHouseRules": "Download House Rules",
       "checkIn": {
         "title": "Check in:",
-        "text": "14:00 to 20:00"
+        "text": "14:00 to 19:00, later by arrangement"
       },
       "checkOut": {
         "title": "Check out:",
@@ -286,35 +286,8 @@
   "privacyPolicy": {
     "title": "Privacy Policy",
     "lastUpdated": "Last Updated",
-    "lastUpdatedDate": "December 2026",
-    "introduction": {
-      "title": "Introduction",
-      "text": "At Blessing@Lynnwood, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website or book accommodation with us."
-    },
-    "informationWeCollect": {
-      "title": "Information We Collect",
-      "text": "We may collect the following types of information:",
-      "personalInfo": "Personal identification information (name, address, ID number)",
-      "contactInfo": "Contact information (phone number, email address)",
-      "bookingInfo": "Booking and payment information",
-      "preferences": "Accommodation preferences and special requirements"
-    },
-    "howWeUseInfo": {
-      "title": "How We Use Your Information",
-      "text": "We use your information for the following purposes:",
-      "processBookings": "Process and manage your accommodation bookings",
-      "communicate": "Communicate with you about your stay",
-      "improveServices": "Improve our services and customer experience",
-      "legal": "Comply with legal obligations and requirements"
-    },
-    "dataSharing": {
-      "title": "Information Sharing",
-      "text": "We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as required by law or to provide the services you have requested."
-    },
-    "contact": {
-      "title": "Contact Us",
-      "text": "If you have any questions about this Privacy Policy, please contact us:"
-    }
+    "lastUpdatedDate": "24 December 2026",
+    "languageNotice": "This policy is currently available in English only."
   },
   "termsOfService": {
     "title": "Terms of Service",
@@ -343,8 +316,8 @@
     "propertyRules": {
       "title": "Property Rules",
       "text": "The following rules apply to all guests:",
-      "noSmoking": "No smoking is permitted on the property",
-      "noPets": "Pets are not allowed unless specifically approved",
+      "noSmoking": "Smoking is only permitted in the braai (BBQ) area",
+      "noPets": "Pets are not allowed",
       "noParties": "Parties and events are not permitted",
       "quietHours": "Quiet hours are enforced between 23:00 and 05:00",
       "maxOccupancy": "Maximum occupancy limits must be respected"

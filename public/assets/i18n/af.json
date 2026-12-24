@@ -177,7 +177,7 @@
       "downloadHouseRules": "Laai huisreëls af",
       "checkIn": {
         "title": "Inklok:",
-        "text": "14:00 tot 20:00"
+        "text": "14:00 tot 19:00, later volgens reëling"
       },
       "checkOut": {
         "title": "Uitklok:",
@@ -189,7 +189,7 @@
       },
       "childPolicies": {
         "title": "Kinderbeleid",
-        "text": "Kinders is welkom en kinders onder 2 jaar bly verniet.<br>Kinders 17 jaar en ouer sal as volwassenes by hierdie eiendom gehef word.<br><br>Om korrekte pryse en besettingsinligting te sien, voeg asseblief die aantal kinders in jou groep en hul ouderdomme by jou bespreeking."
+        "text": "Kinders is welkom en kinders onder 2 jaar bly verniet.<br>Kinders 17 jaar en ouer sal as volwassenes by hierdie eiendom gehef word.<br><br>Om korrekte pryse en besettingsinligting te sien, voeg asseblief die aantal kinders in jou groep en hul ouderdomme by jou bespreking."
       },
       "cotPolicies": {
         "title": "Kot- en ekstra bedbeleid",
@@ -286,35 +286,8 @@
   "privacyPolicy": {
     "title": "Privaatheidsbeleid",
     "lastUpdated": "Laas Bygewerk",
-    "lastUpdatedDate": "Desember 2026",
-    "introduction": {
-      "title": "Inleiding",
-      "text": "By Blessing@Lynnwood is ons daartoe verbind om jou privaatheid te beskerm en die sekuriteit van jou persoonlike inligting te verseker. Hierdie Privaatheidsbeleid verduidelik hoe ons jou inligting insamel, gebruik en beskerm wanneer jy ons webwerf besoek of akkommodasie by ons bespreek."
-    },
-    "informationWeCollect": {
-      "title": "Inligting Wat Ons Insamel",
-      "text": "Ons mag die volgende tipes inligting insamel:",
-      "personalInfo": "Persoonlike identifikasie-inligting (naam, adres, ID-nommer)",
-      "contactInfo": "Kontakinligting (telefoonnommer, e-posadres)",
-      "bookingInfo": "Besprekings- en betalingsinligting",
-      "preferences": "Akkommodasievoorkeure en spesiale vereistes"
-    },
-    "howWeUseInfo": {
-      "title": "Hoe Ons Jou Inligting Gebruik",
-      "text": "Ons gebruik jou inligting vir die volgende doeleindes:",
-      "processBookings": "Verwerk en bestuur jou akkommodasiebesprekings",
-      "communicate": "Kommunikeer met jou oor jou verblyf",
-      "improveServices": "Verbeter ons dienste en kliënte-ervaring",
-      "legal": "Voldoen aan wetlike verpligtinge en vereistes"
-    },
-    "dataSharing": {
-      "title": "Inligtingsdeling",
-      "text": "Ons verkoop, ruil of dra nie jou persoonlike inligting aan derde partye oor sonder jou toestemming nie, behalwe soos vereis deur die wet of om die dienste te verskaf wat jy aangevra het."
-    },
-    "contact": {
-      "title": "Kontak Ons",
-      "text": "As jy enige vrae het oor hierdie Privaatheidsbeleid, kontak ons asseblief:"
-    }
+    "lastUpdatedDate": "24 Desember 2026",
+    "languageNotice": "Hierdie beleid is tans slegs in Engels beskikbaar."
   },
   "termsOfService": {
     "title": "Diensbepalings",
@@ -343,8 +316,8 @@
     "propertyRules": {
       "title": "Eiendomsreëls",
       "text": "Die volgende reëls geld vir alle gaste:",
-      "noSmoking": "Rook is nie op die eiendom toegelaat nie",
-      "noPets": "Troeteldiere word nie toegelaat nie tensy spesifiek goedgekeur",
+      "noSmoking": "Rook word slegs in die braai-area toegelaat",
+      "noPets": "Troeteldiere word nie toegelaat nie",
       "noParties": "Partytjies en geleenthede word nie toegelaat nie",
       "quietHours": "Stil ure word afgedwing tussen 23:00 en 05:00",
       "maxOccupancy": "Maksimum besettingsgrense moet gerespekteer word"

@@ -25,13 +25,21 @@ describe('YourStay', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should not render a missing text key for title-only items', () => {
+    const text = fixture.nativeElement.textContent;
+
+    for (const item of ['smoking', 'parties', 'pets']) {
+      expect(text).not.toContain(`yourStay.info.${item}.text`);
+    }
+  });
+
   describe('house rules download link', () => {
     function link(): HTMLAnchorElement {
       return fixture.nativeElement.querySelector('a[download]');
     }
 
     it('should point at the English PDF by default', () => {
-      const expected = 'assets/docs/' + encodeURIComponent('2026.07 House rules.pdf');
+      const expected = 'assets/docs/house-rules-en.pdf';
 
       expect(component.houseRulesUrl()).toBe(expected);
       expect(link().getAttribute('href')).toBe(expected);
@@ -41,7 +49,7 @@ describe('YourStay', () => {
       language.use('af');
       fixture.detectChanges();
 
-      const expected = 'assets/docs/' + encodeURIComponent('2026.07 Huisreëls.pdf');
+      const expected = 'assets/docs/house-rules-af.pdf';
 
       expect(component.houseRulesUrl()).toBe(expected);
       expect(link().getAttribute('href')).toBe(expected);
@@ -53,7 +61,7 @@ describe('YourStay', () => {
       language.use('en');
       fixture.detectChanges();
 
-      const expected = 'assets/docs/' + encodeURIComponent('2026.07 House rules.pdf');
+      const expected = 'assets/docs/house-rules-en.pdf';
       expect(link().getAttribute('href')).toBe(expected);
     });
   });

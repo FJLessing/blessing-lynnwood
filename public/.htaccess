@@ -74,6 +74,11 @@ ErrorDocument 404 /index.html
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 
+  # PDFs are replaced in place under fixed names, so always revalidate.
+  <FilesMatch "\.pdf$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
   # Translation files change with copy edits and are fetched at bootstrap.
   <FilesMatch "\.(json|xml|txt)$">
     Header set Cache-Control "public, max-age=3600"

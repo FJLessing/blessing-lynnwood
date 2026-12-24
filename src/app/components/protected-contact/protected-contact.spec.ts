@@ -43,8 +43,8 @@ describe('ProtectedContact', () => {
     await fixture.whenStable();
 
     const link = links()[0];
-    expect(link.getAttribute('href')).toBe('mailto:bets@myblessing.co.za');
-    expect(link.textContent?.trim()).toBe('bets@myblessing.co.za');
+    expect(link.getAttribute('href')).toBe('mailto:betsles@myblessing.co.za');
+    expect(link.textContent?.trim()).toBe('betsles@myblessing.co.za');
   });
 
   it('should reveal the phone as a tel link on click', async () => {
@@ -52,8 +52,8 @@ describe('ProtectedContact', () => {
     await fixture.whenStable();
 
     const link = links()[0];
-    expect(link.getAttribute('href')).toBe('tel:+27832336448');
-    expect(link.textContent?.trim()).toBe('+27 83 233 6448');
+    expect(link.getAttribute('href')).toBe('tel:+27838811734');
+    expect(link.textContent?.trim()).toBe('+27 83 881 1734');
   });
 
   it('should not reveal the phone when only the email button is clicked', async () => {

@@ -61,19 +61,9 @@ try {
 
     $destination = "${RemoteHost}:${RemotePath}"
 
-    # assets/, ical/, and submission/ can be left over from an earlier deploy
-    # under different ownership/permissions. That blocks real writes into them
-    # (not just an attribute-setting quirk — scp reports "dest open
-    # .../ical/index.php: Permission denied", a plain file-write rejection),
-    # even though the parent directory ($RemotePath) is clearly writable, since
-    # new top-level files upload fine. -O (legacy SCP/RCP protocol) alone can't
-    # fix that.
-    #
-    # Removing a directory *entry* only needs write+execute on its parent, not
-    # on the directory's own contents — POSIX checks unlink permission against
-    # the containing directory. We already have that (proven above), so we can
-    # blow away just these three stale directories and let scp recreate them
-    # fresh, owned by the deploy user, which fixes this for good.
+    # Clear these first so deleted files don't linger. They must be owned by the
+    # deploy user: rm -rf can't empty a directory it has no access to. If this
+    # fails with "Permission denied", chown them on the host once.
     $staleDirs = @('assets', 'ical', 'submission') | ForEach-Object { "$RemotePath/$_" }
     Write-Host "Removing stale remote directories: $($staleDirs -join ', ')" -ForegroundColor Yellow
     $quotedStaleDirs = ($staleDirs | ForEach-Object { "'$_'" }) -join ' '

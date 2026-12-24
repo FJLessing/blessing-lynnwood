@@ -38,7 +38,7 @@ src/app/
   app.ts / app.html / app.config.ts / app.routes.ts   root shell: header, router-outlet, footer
                      routes lazy-load via loadComponent and carry `data.seo`
   components/        amenity, availability, booking-modal, footer, gallery-carousel, header,
-                     language-switcher, protected-contact (click-to-reveal email/phone)
+                     language-switcher, legal-table, protected-contact (click-to-reveal email/phone)
   pages/             home, your-stay, gallery, contact-us, privacy-policy,
                      terms-of-service, not-found
   services/          language.ts (LanguageService), seo.ts (SeoService) — both providedIn: 'root'
@@ -47,10 +47,11 @@ src/environments/    environment.ts / environment.prod.ts (swapped by production
 public/              copied verbatim to build output
   assets/i18n/       en.json, af.json
   assets/images/     gallery/, card/ (nearby places), icons/ (SVG)
-  assets/docs/       House Rules PDF (EN/AF) + PAIA Manual PDF, linked from Your Stay / footer
+  assets/docs/       House Rules PDF (EN/AF) + PAIA Manual PDF, linked from Your Stay / footer / privacy page
   ical/index.php     proxy + cache Booking.com iCal feed
   submission/index.php  contact-form mail handler
   .htaccess          SPA rewrite to index.html
+docs/legal-source/   Word sources for the PDFs and privacy page; received/ holds the untouched originals
 figma-ref/           design reference screenshots
 ```
 
@@ -102,10 +103,17 @@ Two fonts, Google Fonts in `index.html`: **Outfit** (primary), **Satisfy** (scri
 - Month names for the availability calendar come from `booking.calendar.months.1`–`.12`, not
   `DatePipe` — `DatePipe` has no `af` locale data registered and would stay English
 
+### Legal documents
+
+- Everything in `public/` is published, so keep Word files in `docs/legal-source/`, never `public/assets/docs/`
+- PDFs keep fixed names (`house-rules-en.pdf`, `house-rules-af.pdf`, `paia-manual.pdf`) and are replaced in place. `.htaccess` makes browsers revalidate them
+- The privacy policy text lives in `pages/privacy-policy`, not the i18n files: it is English only, and i18n files load on every page. Keep it verbatim with `privacy-policy.docx` and update `privacyPolicy.lastUpdatedDate` in both languages
+- The guestroom house rules (`Huisreels gastekamer`) aren't published, the site only offers the apartment
+
 ## External integrations
 
 - **Availability calendar** (`components/availability`) fetches iCal from `https://blessing.fjlessing.co.za/ical/` = `public/ical/index.php` deployed. Proxies Booking.com export, caches to `booking_cache.ics` for 1 hour. Date-range select builds deep link to Booking.com property page. CORS on that script is restricted to `https://myblessing.co.za` and the staging mirror `https://blessing.fjlessing.co.za`
-- **Contact form** POSTs JSON to `/submission/index.php`. Validates, sanitizes, sends via PHP `mail()` to `bets@myblessing.co.za`. Only works on real host
+- **Contact form** POSTs JSON to `/submission/index.php`. Validates, sanitizes, sends via PHP `mail()` to `betsles@myblessing.co.za`. Only works on real host
 - **Google Maps embed** on Your Stay. Key from `environment.googleMapsApiKey`, passed through `DomSanitizer.bypassSecurityTrustResourceUrl`. Key committed in both environment files — public, referrer-restricted
 - **SEO** — see the dedicated section below
 
@@ -160,6 +168,23 @@ instructions.
 host, ideally via a `media-server` entry in `~/.ssh/config`. Run with `-SkipBuild` to redeploy
 an existing build, or `-RemoteHost`/`-RemotePath` to point elsewhere.
 
+### Production launch checklist (not live yet, delete once done)
+
+`myblessing.co.za` still 301s to the LekkeSlaap listing and there is no production deploy script.
+
+- [ ] **Calendar feed: switch to the site's own `/ical/`.** Agreed with FJ, do it as part of the
+  production deploy. Change `iCalUrl` in `components/availability/availability.ts` from
+  `https://blessing.fjlessing.co.za/ical/` to `/ical/`, and the URL asserted in
+  `availability.spec.ts`. Otherwise the live calendar depends on the staging server. The
+  production host needs the PHP curl extension, without it `/ical/` returns an empty 500, and
+  `ical/` must be writable by PHP for the cache. Update "External integrations" above after
+- [ ] Lawyer approval: Information Regulator's Woodmead address (PAIA manual), "Transfers outside
+  South Africa" wording (privacy policy), and whether the Occupational Health and Safety Act
+  stays in the PAIA manual
+- [ ] Signed PAIA manual saved over `public/assets/docs/paia-manual.pdf` (FJ)
+- [ ] Remove the LekkeSlaap redirect (FJ). Leave DNS alone, email runs on the same domain
+- [ ] Submit both forms on production and confirm `betsles@myblessing.co.za` receives them
+
 ## Gotchas
 
 - Specs are a mix: `availability`, `booking-modal`, `language` (service), `language-switcher`,
@@ -169,7 +194,9 @@ an existing build, or `-RemoteHost`/`-RemotePath` to point elsewhere.
   verify in browser
 - `GalleryCarousel` wraps Swiper web component. Needs `CUSTOM_ELEMENTS_SCHEMA` + `register()`. Its `reflowDuringExpand` calls `swiper.update()` every frame for ~320ms on purpose — active slide animates width under `slidesPerView: 'auto'`. Remove it and carousel clips
 - Header sticky only on routes with `data: { stickyHeader: true }` — home only right now
-- The canonical business contact is Bets Lessing (`bets@myblessing.co.za`, 083 233 6448) —
-  used everywhere: contact page, legal pages (`ProtectedContact` component), form recipient,
-  and the `LodgingBusiness` JSON-LD in `src/index.html`. Keep all four in sync if it changes
+- The canonical business contact is Bets Lessing (`betsles@myblessing.co.za`, 083 881 1734) —
+  used everywhere: contact page, terms page (`ProtectedContact` component), privacy page, form
+  recipient, the `LodgingBusiness` JSON-LD in `src/index.html`, and the PAIA manual. Keep all six
+  in sync if it changes. The privacy page names ID (Div) Lessing as Information Officer.
+  The contact page also lists a valid second number, 083 324 3172
 - Some commit messages Afrikaans. Either language fine

@@ -23,7 +23,7 @@ export class ContactUs {
   private http = inject(HttpClient);
 
   // Spam-protected contact details (split to avoid simple scrapers)
-  private emailParts = ['bets', 'myblessing.co.za'];
+  private emailParts = ['betsles', 'myblessing.co.za'];
   private phoneNumbers = [
     ['+27', '83', '881', '1734'],
     ['+27', '83', '324', '3172']
