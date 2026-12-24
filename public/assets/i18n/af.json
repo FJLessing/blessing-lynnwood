@@ -187,13 +187,9 @@
         "title": "Kansellasie en vooruitbetaling",
         "text": "Kansellasie- en vooruitbetalings wissel volgens akkommodasie tipe. Voer asseblief die datums van jou verblyf in en kyk na die voorwaardes van jou vereiste opsie."
       },
-      "childPolicies": {
-        "title": "Kinderbeleid",
-        "text": "Kinders is welkom en kinders onder 2 jaar bly verniet.<br>Kinders 17 jaar en ouer sal as volwassenes by hierdie eiendom gehef word.<br><br>Om korrekte pryse en besettingsinligting te sien, voeg asseblief die aantal kinders in jou groep en hul ouderdomme by jou bespreking."
-      },
-      "cotPolicies": {
-        "title": "Kot- en ekstra bedbeleid",
-        "text": "12+ jaar: ekstra bed op versoek teen 'n addisionele tarief van R650 per persoon / per nag.<br><br>Pryse vir ekstra beddens is nie by die totale prys ingesluit nie, en sal apart betaal moet word tydens jou verblyf.<br>Die aantal ekstra beddens wat toegelaat word, hang af van die opsie wat jy kies. Kyk asseblief na jou gekose opsie vir meer inligting.<br><br>Daar is geen kotte beskikbaar by hierdie eiendom nie.<br>Alle ekstra beddens is onderhewig aan beskikbaarheid."
+      "children": {
+        "title": "Kinders",
+        "text": "Kinders is welkom vir bespreking van die woonstel mits vergesel deur 'n ouer of verantwoordelike volwassene.<br><br>Meld die aantal kinders (maksimum twee) en hulle ouderdomme met die bespreking.<br><br>Kinders twee jaar en jonger wat by die ouers slaap bly gratis. Tarief per ekstra kind beskikbaar op aanvraag."
       },
       "ageRestriction": {
         "title": "Ouderdomsbeperkings",
@@ -281,6 +277,9 @@
     "successTitle": "Dankie!",
     "successText": "Jou boodskap is suksesvol gestuur. Ons sal binnekort by jou terugkom.",
     "errorTitle": "Fout:",
+    "errorRequired": "Vul asseblief al die verpligte velde in.",
+    "errorEmail": "Voer asseblief 'n geldige e-posadres in.",
+    "errorSend": "Kon nie jou boodskap stuur nie. Probeer asseblief later weer.",
     "copied": "Gekopieer!"
   },
   "privacyPolicy": {

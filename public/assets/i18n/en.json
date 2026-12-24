@@ -187,13 +187,9 @@
         "title": "Cancellation and prepayment",
         "text": "Cancellation and prepayment policies vary according to accommodation type. Please enter the dates of your stay and check the conditions of your required option."
       },
-      "childPolicies": {
-        "title": "Child Policies",
-        "text": "Children are welcome, and children younger than 2 years can stay for free.<br>Children 17 years and above will be charged as adults at this property.<br><br>To see correct prices and occupancy information, please add the number of children in your group and their ages to your booking."
-      },
-      "cotPolicies": {
-        "title": "Cot and extra bed policies",
-        "text": "12+ years: extra bed upon request at an additional rate of R650 per person / per night.<br><br>Prices for extra beds are not included in the total price, and will have to be paid for separately during your stay.<br>The number of extra beds allowed is dependent on the option you choose. Please check your selected option for more information.<br><br>There are no cots available at this property.<br>All extra beds are subject to availability."
+      "children": {
+        "title": "Children",
+        "text": "Children are welcome for reservations of the flat if accompanied by a parent or responsible adult.<br><br>State the number of children (maximum two) and their ages when making the booking.<br><br>Children two years and younger sleeping with the parent(s) stay free. Tariff per extra child available on request."
       },
       "ageRestriction": {
         "title": "Age Restrictions",
@@ -281,6 +277,9 @@
     "successTitle": "Thank you!",
     "successText": "Your message has been sent successfully. We'll get back to you soon.",
     "errorTitle": "Error:",
+    "errorRequired": "Please fill in all required fields.",
+    "errorEmail": "Please enter a valid email address.",
+    "errorSend": "Failed to send your message. Please try again later.",
     "copied": "Copied!"
   },
   "privacyPolicy": {

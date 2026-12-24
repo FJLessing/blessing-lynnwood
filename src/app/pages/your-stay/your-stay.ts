@@ -14,10 +14,9 @@ const HOUSE_RULES_FILES: Record<Language, string> = {
 
 interface StayInfoItem {
   icon: string;
-  translationKey?: string;
+  translationKey: string;
   sameLine?: boolean;
   titleOnly?: boolean;
-  pairedTranslationKeys?: [string, string];
 }
 
 @Component({
@@ -38,10 +37,7 @@ export class YourStay {
     { icon: 'time', translationKey: 'yourStay.info.checkIn', sameLine: true },
     { icon: 'time-five', translationKey: 'yourStay.info.checkOut', sameLine: true },
     { icon: 'alert-circle', translationKey: 'yourStay.info.cancellation' },
-    {
-      icon: 'users',
-      pairedTranslationKeys: ['yourStay.info.childPolicies', 'yourStay.info.cotPolicies'],
-    },
+    { icon: 'users', translationKey: 'yourStay.info.children' },
     { icon: 'user', translationKey: 'yourStay.info.ageRestriction' },
     { icon: 'smoking-no', translationKey: 'yourStay.info.smoking', titleOnly: true },
     { icon: 'cake', translationKey: 'yourStay.info.parties', titleOnly: true },

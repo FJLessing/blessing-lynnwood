@@ -39,35 +39,15 @@
       @for (item of infoItems; track $index) {
       <div class="flex gap-8 pb-6 border-b border-tan-30 last:border-0">
         <img [src]="'assets/images/icons/' + item.icon + '.svg'" class="w-7 h-7 shrink-0" alt="" />
-        @if (item.pairedTranslationKeys; as pairedKeys) {
-        <div class="grid w-full grid-cols-1 gap-8 md:grid-cols-2">
-          @for (translationKey of pairedKeys; track translationKey) {
-          <div>
-            <!-- h3, not a styled span. These ten labels are the page's actual
-                 content structure; as spans they were invisible to heading
-                 navigation, leaving the page with an h1, two h2s and nothing
-                 beneath them. Styling is unchanged. -->
-            <h3 class="text-subheading-2 underline">
-              {{ (translationKey + '.title') | translate }}
-            </h3>
-            @if ((translationKey + '.text' | translate); as translatedText) {
-              <p class="mt-4 text-body-1 whitespace-pre-line leading-relaxed"
-                [innerHTML]="translatedText"></p>
-            }
-          </div>
-          }
-        </div>
-        } @else if (item.translationKey; as translationKey) {
         <div class="flex w-full gap-2 sm:gap-5" [class.flex-col]="!item.sameLine" [class.items-center]="item.sameLine">
           <h3 class="text-subheading-2 underline" [class.whitespace-nowrap]="item.sameLine">
-            {{ (translationKey + '.title') | translate }}
+            {{ (item.translationKey + '.title') | translate }}
           </h3>
           @if (!item.titleOnly) {
           <p class="text-body-1 whitespace-pre-line leading-relaxed"
-            [innerHTML]="(translationKey + '.text') | translate"></p>
+            [innerHTML]="(item.translationKey + '.text') | translate"></p>
           }
         </div>
-        }
       </div>
       }
     </div>
